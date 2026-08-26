@@ -37,7 +37,9 @@ const AiAssistant = ({ language }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
   const messagesRef = useRef(null)
-  const transport = useMemo(() => new DefaultChatTransport({ api: '/api/chat' }), [])
+  const transport = useMemo(() => new DefaultChatTransport({
+    api: import.meta.env.VITE_AI_API_URL || '/api/chat',
+  }), [])
   const initialMessages = useMemo(() => [{
     id: `hello-${language}`,
     role: 'assistant',
@@ -49,7 +51,7 @@ const AiAssistant = ({ language }) => {
     transport,
   })
   const isLoading = status === 'submitted' || status === 'streaming'
-  const isDisabled = isLoading || Boolean(error)
+  const isDisabled = isLoading
 
   useEffect(() => {
     clearError()
@@ -63,6 +65,7 @@ const AiAssistant = ({ language }) => {
   const submitMessage = text => {
     const question = text.trim()
     if (!question || isDisabled) return
+    clearError()
     sendMessage({ text: question }, { body: { language } })
     setInput('')
   }

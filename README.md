@@ -11,7 +11,7 @@ npm run dev
 
 Production-сборка: `npm run build`. Публикация в GitHub Pages: `npm run deploy`.
 
-ИИ-помощник использует серверную функцию `/api/chat` и OpenAI через Vercel AI Gateway. Для локальной проверки запустите проект через `vercel dev`; на Vercel авторизация Gateway выполняется автоматически через OIDC. Обычный `vite` запускает интерфейс без серверной функции.
+ИИ-помощник использует серверную функцию `/api/chat` и OpenAI через Vercel AI Gateway. GitHub Pages не запускает серверные функции, поэтому для опубликованной на Pages версии задайте `VITE_AI_API_URL` адресом отдельного Vercel deployment, например `https://textime-api.vercel.app/api/chat`. Переменные `AI_GATEWAY_API_KEY` и `AI_MODEL` должны храниться только на Vercel. Для локальной проверки запустите проект через `vercel dev`; обычный `vite` запускает интерфейс без серверной функции.
 
 ## Основа
 
