@@ -5,11 +5,16 @@ import { getCatalogProducts } from '../../data/productGroups'
 import { getCatalogCopy } from '../../data/catalogTranslations'
 import useDialogFocus from './useDialogFocus'
 
-const Collection = ({ language = 'ru' }) => {
+const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const [showFullCatalog, setShowFullCatalog] = useState(false)
   const collectionProducts = getCatalogProducts().slice(0, 6)
   const catalogCopy = getCatalogCopy(language)
   const dialogRef = useDialogFocus(showFullCatalog, () => setShowFullCatalog(false))
+
+  const requestQuote = model => {
+    setShowFullCatalog(false)
+    onQuoteRequest(model)
+  }
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', showFullCatalog)
@@ -36,7 +41,7 @@ const Collection = ({ language = 'ru' }) => {
 
           <div className="collection-grid">
             {collectionProducts.map(product => (
-              <ProductCard key={product.id} product={product} language={language} />
+              <ProductCard key={product.id} product={product} language={language} onQuoteRequest={requestQuote} />
             ))}
           </div>
 
@@ -76,7 +81,7 @@ const Collection = ({ language = 'ru' }) => {
             >
               ×
             </button>
-            <Products language={language} />
+            <Products language={language} onQuoteRequest={requestQuote} />
           </div>
         </div>
       )}

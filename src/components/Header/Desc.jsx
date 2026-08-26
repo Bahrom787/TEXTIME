@@ -1,16 +1,18 @@
 import '../../assets/css/main.css'
 
 const Desc = ({ locale }) => {
+  const { hero } = locale
+
   return (
     <div className="header__content" id="top">
       <div className="hero__inner">
-        <span className="eyebrow">{locale.hero.eyebrow}</span>
-        <h1>Производство одежды оптом под вашим брендом</h1>
-        <p>Шьём партии для брендов, магазинов и оптовых заказчиков — от образца до контроля качества и отправки.</p>
-        <p className="hero__benefits">Собственное производство · Оптовые партии · Private Label · Контроль качества</p>
+        <span className="eyebrow">{hero.eyebrow}</span>
+        <h1>{hero.title}</h1>
+        <p>{hero.description}</p>
+        <p className="hero__benefits">{hero.benefits}</p>
         <div className="hero__actions">
-          <a href="#quote" className="button button--primary">Рассчитать стоимость партии</a>
-          <a href="#collection" className="button button--ghost">{locale.hero.primaryBtn}</a>
+          <a href="#quote" className="button button--primary">{hero.quoteBtn}</a>
+          <a href="#collection" className="button button--ghost">{hero.primaryBtn}</a>
         </div>
       </div>
     </div>

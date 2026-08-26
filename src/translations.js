@@ -11,8 +11,10 @@ const translations = {
     },
     hero: {
       eyebrow: 'TEXTIME — оптовое производство одежды',
-      title: 'TEXTIME — производство одежды для оптовых клиентов',
-      description: 'Мы производим одежду партиями для магазинов, брендов и предпринимателей. Работаем с эконом и средним сегментом, помогаем подобрать модели, материалы и запустить производство под ваш заказ.',
+      title: 'Производство одежды оптом под вашим брендом',
+      description: 'Шьём партии для брендов, магазинов и оптовых заказчиков — от образца до контроля качества и отправки.',
+      benefits: 'Собственное производство · Оптовые партии · Private Label · Контроль качества',
+      quoteBtn: 'Рассчитать стоимость партии',
       primaryBtn: 'Посмотреть коллекцию',
       ghostBtn: 'Заказать образец'
     },
@@ -46,6 +48,67 @@ const translations = {
           text: 'Помогаем с выбором модели, расчетом партии и запуском пошива.'
         }
       ]
+    },
+    b2b: {
+      materials: {
+        sectionLabel: 'Материалы',
+        title: 'Подберём ткань под изделие и бюджет',
+        items: [
+          { title: 'Cotton Jersey', text: 'Хлопковый трикотаж для футболок и лёгких изделий' },
+          { title: 'French Terry', text: 'Петельчатый трикотаж для свитшотов и худи' },
+          { title: 'Fleece', text: 'Тёплый материал для худи и спортивных костюмов' },
+          { title: 'Rib', text: 'Эластичный трикотаж для манжет, горловин и топов' },
+          { title: 'Interlock', text: 'Плотное гладкое полотно для базовой и детской одежды' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Прозрачный процесс',
+        title: 'Как мы работаем',
+        steps: ['Заявка', 'Расчёт', 'Создание образца', 'Согласование', 'Производство партии', 'Контроль качества и отправка'],
+      },
+      privateLabel: {
+        sectionLabel: 'Private Label',
+        title: 'Ваш бренд — наше производство',
+        description: 'Нанесём логотип, выполним вышивку или печать, добавим собственные бирки, маркировку и упаковку.',
+        button: 'Получить расчёт',
+      },
+      faq: {
+        sectionLabel: 'FAQ',
+        title: 'Частые вопросы',
+        items: [
+          { question: 'Какой минимальный заказ?', answer: 'Минимальная партия зависит от модели и материала. Укажите изделие и количество — менеджер подтвердит MOQ.' },
+          { question: 'Можно изготовить тестовый образец?', answer: 'Да, образец создаётся и согласовывается до запуска основной партии.' },
+          { question: 'Вы работаете по фотографии или техпаку?', answer: 'Да. Для точного расчёта лучше приложить техпак, эскиз или фотографию образца.' },
+          { question: 'Какие виды брендирования доступны?', answer: 'Вышивка, печать, собственные бирки, маркировка и индивидуальная упаковка.' },
+          { question: 'Как определяется срок производства?', answer: 'Срок зависит от модели, ткани, объёма и брендирования и подтверждается после согласования образца.' },
+        ],
+      },
+      quote: {
+        sectionLabel: 'Заявка',
+        title: 'Рассчитать стоимость партии',
+        description: 'Заполните основные параметры. Менеджер уточнит детали и подготовит расчёт.',
+        subject: 'Расчёт партии TEXTIME',
+        submit: 'Отправить заявку',
+        fields: {
+          model: 'Модель',
+          quantity: 'Количество',
+          sizes: 'Размеры',
+          color: 'Цвет',
+          material: 'Материал / плотность',
+          materialName: 'Материал',
+          branding: 'Брендирование',
+          delivery: 'Страна доставки',
+          deliveryName: 'Доставка',
+          client: 'Имя и компания',
+          contact: 'Телефон или email',
+          comment: 'Комментарий',
+        },
+        placeholders: {
+          sizes: 'XS–XXL',
+          material: 'Например, French Terry 340 GSM',
+        },
+        brandingOptions: ['Не требуется', 'Вышивка', 'Печать', 'Бирки и упаковка', 'Нужна консультация'],
+      },
     },
     works: {
       sectionLabel: 'Коллекция',
@@ -99,8 +162,10 @@ const translations = {
     },
     hero: {
       eyebrow: 'TEXTIME — wholesale clothing production',
-      title: 'TEXTIME — clothing production for wholesale clients',
-      description: 'We produce clothing in batches for stores, brands, and entrepreneurs. We work with economy and mid-range segments, helping choose models, materials, and launch production for your order.',
+      title: 'Wholesale clothing production under your brand',
+      description: 'We sew batches for brands, stores, and wholesale buyers — from sample to quality control and shipping.',
+      benefits: 'Own production · Wholesale batches · Private Label · Quality control',
+      quoteBtn: 'Calculate batch cost',
       primaryBtn: 'View Collection',
       ghostBtn: 'Request Sample'
     },
@@ -134,6 +199,67 @@ const translations = {
           text: 'We help choose models, calculate batches, and start sewing production.'
         }
       ]
+    },
+    b2b: {
+      materials: {
+        sectionLabel: 'Materials',
+        title: 'We choose fabric for the product and budget',
+        items: [
+          { title: 'Cotton Jersey', text: 'Cotton knit for T-shirts and lightweight garments' },
+          { title: 'French Terry', text: 'Loopback knit for sweatshirts and hoodies' },
+          { title: 'Fleece', text: 'Warm fabric for hoodies and sportswear sets' },
+          { title: 'Rib', text: 'Stretch knit for cuffs, necklines, and tops' },
+          { title: 'Interlock', text: 'Dense smooth knit for basics and kidswear' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Clear process',
+        title: 'How we work',
+        steps: ['Request', 'Estimate', 'Sample making', 'Approval', 'Batch production', 'Quality control and shipping'],
+      },
+      privateLabel: {
+        sectionLabel: 'Private Label',
+        title: 'Your brand, our production',
+        description: 'We add logos, embroidery or print, custom labels, marking, and packaging.',
+        button: 'Get an estimate',
+      },
+      faq: {
+        sectionLabel: 'FAQ',
+        title: 'Frequently asked questions',
+        items: [
+          { question: 'What is the minimum order?', answer: 'The minimum batch depends on the model and fabric. Send the product and quantity, and a manager will confirm the MOQ.' },
+          { question: 'Can you make a test sample?', answer: 'Yes, the sample is made and approved before the main batch starts.' },
+          { question: 'Can you work from a photo or tech pack?', answer: 'Yes. For an accurate estimate, it is better to attach a tech pack, sketch, or sample photo.' },
+          { question: 'What branding options are available?', answer: 'Embroidery, print, custom labels, marking, and individual packaging.' },
+          { question: 'How is production time calculated?', answer: 'Timing depends on the model, fabric, volume, and branding, and is confirmed after sample approval.' },
+        ],
+      },
+      quote: {
+        sectionLabel: 'Request',
+        title: 'Calculate batch cost',
+        description: 'Fill in the basic parameters. A manager will clarify details and prepare an estimate.',
+        subject: 'TEXTIME batch estimate',
+        submit: 'Send request',
+        fields: {
+          model: 'Model',
+          quantity: 'Quantity',
+          sizes: 'Sizes',
+          color: 'Color',
+          material: 'Material / GSM',
+          materialName: 'Material',
+          branding: 'Branding',
+          delivery: 'Delivery country',
+          deliveryName: 'Delivery',
+          client: 'Name and company',
+          contact: 'Phone or email',
+          comment: 'Comment',
+        },
+        placeholders: {
+          sizes: 'XS–XXL',
+          material: 'For example, French Terry 340 GSM',
+        },
+        brandingOptions: ['Not required', 'Embroidery', 'Print', 'Labels and packaging', 'Need consultation'],
+      },
     },
     works: {
       sectionLabel: 'Collection',
@@ -187,8 +313,10 @@ const translations = {
     },
     hero: {
       eyebrow: 'TEXTIME — kiyimlarni ulgurji ishlab chiqarish',
-      title: 'TEXTIME — ulgurji mijozlar uchun kiyim ishlab chiqarish',
-      description: 'Biz do‘konlar, brendlar va tadbirkorlar uchun kiyimlarni partiya bilan ishlab chiqaramiz. Ekonom va o‘rta segment bilan ishlaymiz, model, material tanlash va ishlab chiqarishni boshlashda yordam beramiz.',
+      title: 'Brendingiz uchun ulgurji kiyim ishlab chiqarish',
+      description: 'Brendlar, do‘konlar va ulgurji buyurtmachilar uchun partiyalar tikamiz — namunadan sifat nazorati va jo‘natishgacha.',
+      benefits: 'O‘z ishlab chiqarishimiz · Ulgurji partiyalar · Private Label · Sifat nazorati',
+      quoteBtn: 'Partiya narxini hisoblash',
       primaryBtn: 'Kolleksiyani ko‘rish',
       ghostBtn: 'Namuna so‘rash'
     },
@@ -222,6 +350,67 @@ const translations = {
           text: 'Model tanlash, partiyani hisoblash va tikuv ishlab chiqarishini boshlashda yordam beramiz.'
         }
       ]
+    },
+    b2b: {
+      materials: {
+        sectionLabel: 'Materiallar',
+        title: 'Mahsulot va budjetga mos matoni tanlaymiz',
+        items: [
+          { title: 'Cotton Jersey', text: 'Futbolka va yengil mahsulotlar uchun paxtali trikotaj' },
+          { title: 'French Terry', text: 'Svitshot va hudilar uchun petlyali trikotaj' },
+          { title: 'Fleece', text: 'Hudi va sport kostyumlari uchun issiq material' },
+          { title: 'Rib', text: 'Manjet, yoqa va toplar uchun elastik trikotaj' },
+          { title: 'Interlock', text: 'Bazaviy va bolalar kiyimi uchun zich silliq mato' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Shaffof jarayon',
+        title: 'Qanday ishlaymiz',
+        steps: ['Ariza', 'Hisob-kitob', 'Namuna tayyorlash', 'Kelishuv', 'Partiya ishlab chiqarish', 'Sifat nazorati va jo‘natish'],
+      },
+      privateLabel: {
+        sectionLabel: 'Private Label',
+        title: 'Sizning brendingiz — bizning ishlab chiqarish',
+        description: 'Logotip, kashta yoki bosma qo‘shamiz, o‘z yorliqlaringiz, markirovka va qadoqlashni tayyorlaymiz.',
+        button: 'Hisob-kitob olish',
+      },
+      faq: {
+        sectionLabel: 'FAQ',
+        title: 'Ko‘p so‘raladigan savollar',
+        items: [
+          { question: 'Minimal buyurtma qancha?', answer: 'Minimal partiya model va materialga bog‘liq. Mahsulot va miqdorni yuboring — menejer MOQni tasdiqlaydi.' },
+          { question: 'Test namunasi tayyorlash mumkinmi?', answer: 'Ha, asosiy partiyadan oldin namuna tayyorlanadi va kelishiladi.' },
+          { question: 'Foto yoki texnik paket bo‘yicha ishlaysizmi?', answer: 'Ha. Aniq hisob-kitob uchun texnik paket, eskiz yoki namuna fotosuratini yuborish yaxshi.' },
+          { question: 'Qanday brending turlari bor?', answer: 'Kashta, bosma, o‘z yorliqlari, markirovka va individual qadoqlash.' },
+          { question: 'Ishlab chiqarish muddati qanday aniqlanadi?', answer: 'Muddat model, mato, hajm va brendingga bog‘liq, namuna kelishilgandan keyin tasdiqlanadi.' },
+        ],
+      },
+      quote: {
+        sectionLabel: 'Ariza',
+        title: 'Partiya narxini hisoblash',
+        description: 'Asosiy parametrlarni to‘ldiring. Menejer tafsilotlarni aniqlab, hisob-kitob tayyorlaydi.',
+        subject: 'TEXTIME partiya hisob-kitobi',
+        submit: 'Ariza yuborish',
+        fields: {
+          model: 'Model',
+          quantity: 'Miqdor',
+          sizes: 'O‘lchamlar',
+          color: 'Rang',
+          material: 'Material / zichlik',
+          materialName: 'Material',
+          branding: 'Brending',
+          delivery: 'Yetkazib berish mamlakati',
+          deliveryName: 'Yetkazib berish',
+          client: 'Ism va kompaniya',
+          contact: 'Telefon yoki email',
+          comment: 'Izoh',
+        },
+        placeholders: {
+          sizes: 'XS–XXL',
+          material: 'Masalan, French Terry 340 GSM',
+        },
+        brandingOptions: ['Kerak emas', 'Kashta', 'Bosma', 'Yorliq va qadoqlash', 'Maslahat kerak'],
+      },
     },
     works: {
       sectionLabel: 'Kolleksiya',
@@ -275,8 +464,10 @@ const translations = {
     },
     hero: {
       eyebrow: 'TEXTIME — 批量服装生产',
-      title: 'TEXTIME — 面向批发客户的服装生产',
-      description: '我们为商店、品牌和创业者批量生产服装。服务经济型和中端市场，帮助选择款式、面料并启动订单生产。',
+      title: '为您的品牌批量生产服装',
+      description: '我们为品牌、商店和批发客户缝制批量服装，从样品到质量控制和发货全程支持。',
+      benefits: '自有生产 · 批量订单 · Private Label · 质量控制',
+      quoteBtn: '计算批量成本',
       primaryBtn: '查看系列',
       ghostBtn: '申请样品'
     },
@@ -310,6 +501,67 @@ const translations = {
           text: '协助选择款式、计算批量并启动缝制生产。'
         }
       ]
+    },
+    b2b: {
+      materials: {
+        sectionLabel: '面料',
+        title: '按产品和预算选择面料',
+        items: [
+          { title: 'Cotton Jersey', text: '适合 T 恤和轻薄服装的棉针织面料' },
+          { title: 'French Terry', text: '适合卫衣和连帽衫的毛圈针织面料' },
+          { title: 'Fleece', text: '适合连帽衫和运动套装的保暖面料' },
+          { title: 'Rib', text: '适合袖口、领口和上衣的弹力针织面料' },
+          { title: 'Interlock', text: '适合基础款和童装的厚实平滑针织面料' },
+        ],
+      },
+      process: {
+        sectionLabel: '清晰流程',
+        title: '我们的工作方式',
+        steps: ['提交需求', '核算报价', '制作样品', '确认样品', '批量生产', '质量控制与发货'],
+      },
+      privateLabel: {
+        sectionLabel: 'Private Label',
+        title: '您的品牌，我们生产',
+        description: '可添加 logo、刺绣或印花，并提供定制吊牌、标识和包装。',
+        button: '获取报价',
+      },
+      faq: {
+        sectionLabel: 'FAQ',
+        title: '常见问题',
+        items: [
+          { question: '最低起订量是多少？', answer: '最低批量取决于款式和面料。请发送产品和数量，经理会确认 MOQ。' },
+          { question: '可以制作测试样品吗？', answer: '可以，样品会在主批量生产前制作并确认。' },
+          { question: '可以按照片或技术包生产吗？', answer: '可以。为了准确核算，最好提供技术包、草图或样品照片。' },
+          { question: '有哪些品牌定制方式？', answer: '刺绣、印花、定制吊牌、标识和独立包装。' },
+          { question: '生产周期如何确定？', answer: '周期取决于款式、面料、数量和品牌定制，并在样品确认后确定。' },
+        ],
+      },
+      quote: {
+        sectionLabel: '需求',
+        title: '计算批量成本',
+        description: '填写基础参数，经理会确认细节并准备报价。',
+        subject: 'TEXTIME 批量报价',
+        submit: '发送需求',
+        fields: {
+          model: '款式',
+          quantity: '数量',
+          sizes: '尺码',
+          color: '颜色',
+          material: '面料 / 克重',
+          materialName: '面料',
+          branding: '品牌定制',
+          delivery: '配送国家',
+          deliveryName: '配送',
+          client: '姓名和公司',
+          contact: '电话或 email',
+          comment: '备注',
+        },
+        placeholders: {
+          sizes: 'XS–XXL',
+          material: '例如 French Terry 340 GSM',
+        },
+        brandingOptions: ['不需要', '刺绣', '印花', '吊牌和包装', '需要咨询'],
+      },
     },
     works: {
       sectionLabel: '系列',
@@ -363,8 +615,10 @@ const translations = {
     },
     hero: {
       eyebrow: 'TEXTIME — toptan kıyafet üretimi',
-      title: 'TEXTIME — toptan müşteriler için kıyafet üretimi',
-      description: 'Mağazalar, markalar ve girişimciler için partiler halinde kıyafet üretiyoruz. Ekonomik ve orta segmentte çalışıyor, model, materyal seçimi ve üretim başlangıcında yardımcı oluyoruz.',
+      title: 'Markanız için toptan kıyafet üretimi',
+      description: 'Markalar, mağazalar ve toptan müşteriler için numuneden kalite kontrol ve gönderime kadar partiler dikiyoruz.',
+      benefits: 'Kendi üretimimiz · Toptan partiler · Private Label · Kalite kontrol',
+      quoteBtn: 'Parti maliyetini hesapla',
       primaryBtn: 'Koleksiyonu Gör',
       ghostBtn: 'Numune İste'
     },
@@ -398,6 +652,67 @@ const translations = {
           text: 'Model seçimi, parti hesabı ve dikim üretiminin başlamasında yardımcı oluyoruz.'
         }
       ]
+    },
+    b2b: {
+      materials: {
+        sectionLabel: 'Materyaller',
+        title: 'Ürün ve bütçeye uygun kumaşı seçeriz',
+        items: [
+          { title: 'Cotton Jersey', text: 'Tişörtler ve hafif ürünler için pamuklu triko' },
+          { title: 'French Terry', text: 'Sweatshirt ve hoodie için ilmekli triko' },
+          { title: 'Fleece', text: 'Hoodie ve spor takımları için sıcak materyal' },
+          { title: 'Rib', text: 'Manşet, yaka ve üstler için esnek triko' },
+          { title: 'Interlock', text: 'Basic ve çocuk giyimi için yoğun, düz kumaş' },
+        ],
+      },
+      process: {
+        sectionLabel: 'Şeffaf süreç',
+        title: 'Nasıl çalışıyoruz',
+        steps: ['Talep', 'Hesaplama', 'Numune hazırlama', 'Onay', 'Parti üretimi', 'Kalite kontrol ve gönderim'],
+      },
+      privateLabel: {
+        sectionLabel: 'Private Label',
+        title: 'Sizin markanız, bizim üretimimiz',
+        description: 'Logo, nakış veya baskı uygular; özel etiket, işaretleme ve paketleme ekleriz.',
+        button: 'Teklif al',
+      },
+      faq: {
+        sectionLabel: 'FAQ',
+        title: 'Sık sorulan sorular',
+        items: [
+          { question: 'Minimum sipariş nedir?', answer: 'Minimum parti model ve materyale bağlıdır. Ürün ve adedi gönderin, yönetici MOQ bilgisini onaylar.' },
+          { question: 'Test numunesi yapılabilir mi?', answer: 'Evet, numune ana parti başlamadan önce hazırlanır ve onaylanır.' },
+          { question: 'Fotoğraf veya teknik paketle çalışıyor musunuz?', answer: 'Evet. Net hesaplama için teknik paket, eskiz veya numune fotoğrafı eklemek daha iyidir.' },
+          { question: 'Hangi markalama türleri mevcut?', answer: 'Nakış, baskı, özel etiketler, işaretleme ve kişisel paketleme.' },
+          { question: 'Üretim süresi nasıl belirlenir?', answer: 'Süre model, kumaş, hacim ve markalamaya bağlıdır; numune onayından sonra netleşir.' },
+        ],
+      },
+      quote: {
+        sectionLabel: 'Talep',
+        title: 'Parti maliyetini hesapla',
+        description: 'Temel parametreleri doldurun. Yönetici detayları netleştirip teklif hazırlar.',
+        subject: 'TEXTIME parti teklifi',
+        submit: 'Talep gönder',
+        fields: {
+          model: 'Model',
+          quantity: 'Adet',
+          sizes: 'Bedenler',
+          color: 'Renk',
+          material: 'Materyal / gramaj',
+          materialName: 'Materyal',
+          branding: 'Markalama',
+          delivery: 'Teslimat ülkesi',
+          deliveryName: 'Teslimat',
+          client: 'İsim ve şirket',
+          contact: 'Telefon veya email',
+          comment: 'Yorum',
+        },
+        placeholders: {
+          sizes: 'XS–XXL',
+          material: 'Örneğin, French Terry 340 GSM',
+        },
+        brandingOptions: ['Gerekli değil', 'Nakış', 'Baskı', 'Etiket ve paketleme', 'Danışma gerekli'],
+      },
     },
     works: {
       sectionLabel: 'Koleksiyon',

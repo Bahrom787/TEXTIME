@@ -8,7 +8,7 @@ import {
   translateType,
 } from '../../data/catalogTranslations'
 
-const Products = ({ language = 'ru' }) => {
+const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const [selectedGender, setSelectedGender] = useState('all')
   const [selectedType, setSelectedType] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
@@ -108,6 +108,7 @@ const Products = ({ language = 'ru' }) => {
                 product={product}
                 selectedType={selectedType}
                 language={language}
+                onQuoteRequest={onQuoteRequest}
               />
             ))
           ) : (

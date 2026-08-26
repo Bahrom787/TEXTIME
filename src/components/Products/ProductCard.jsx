@@ -6,7 +6,7 @@ import {
   translateType,
 } from '../../data/catalogTranslations'
 
-const ProductCard = ({ product, selectedType = 'all', language = 'ru' }) => {
+const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRequest = () => {} }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0)
 
@@ -71,7 +71,7 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru' }) => {
             </p>
           )}
 
-          <p className="product-specs">Трикотаж · Плотность под заказ · MOQ уточняется · Доступен Private Label</p>
+          <p className="product-specs">{catalogCopy.specs}</p>
 
           <button
             className="price-button"
@@ -79,8 +79,8 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru' }) => {
           >
             {catalogCopy.details}
           </button>
-          <button className="quote-link" onClick={() => document.dispatchEvent(new CustomEvent('textime:quote', { detail: displayName }))}>
-            Рассчитать стоимость партии
+          <button className="quote-link" onClick={() => onQuoteRequest(displayName)}>
+            {catalogCopy.quote}
           </button>
         </div>
       </div>

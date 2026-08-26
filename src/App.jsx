@@ -17,9 +17,12 @@ const titleByLanguage = {
   tr: 'TEXTIME — toptan kıyafet üretimi',
 }
 
+const ogLocaleByLanguage = { ru: 'ru_RU', en: 'en_US', uz: 'uz_UZ', zh: 'zh_CN', tr: 'tr_TR' }
+
 const App = () => {
   const [theme, setTheme] = useState(() => localStorage.getItem('textime-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
   const [language, setLanguage] = useState(() => localStorage.getItem('textime-language') || 'ru')
+  const [quoteModel, setQuoteModel] = useState('')
   const locale = translations[language]
 
   useEffect(() => {
@@ -36,9 +39,14 @@ const App = () => {
 
   useEffect(() => {
     document.documentElement.lang = language
-    document.title = titleByLanguage[language] || titleByLanguage.ru
+    const title = titleByLanguage[language] || titleByLanguage.ru
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', locale.hero.description)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', locale.hero.description)
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', ogLocaleByLanguage[language] || 'ru_RU')
     localStorage.setItem('textime-language', language)
-  }, [language])
+  }, [language, locale.hero.description])
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(
@@ -73,6 +81,11 @@ const App = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
   }
 
+  const requestQuote = model => {
+    setQuoteModel(model)
+    requestAnimationFrame(() => document.querySelector('#quote')?.scrollIntoView({ behavior: 'smooth' }))
+  }
+
   return (
     <div className={`app theme-${theme}`}>
       <Navbar
@@ -84,8 +97,8 @@ const App = () => {
       />
       <Desc locale={locale} />
       <Main locale={locale} />
-      <Collection locale={locale} language={language} />
-      <B2BSections language={language} />
+      <Collection language={language} onQuoteRequest={requestQuote} />
+      <B2BSections locale={locale} selectedModel={quoteModel} onModelChange={setQuoteModel} />
       <Footer locale={locale} />
       <BackToTop />
       <AiAssistant language={language} />

@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useChat } from '@ai-sdk/react'
+import { DefaultChatTransport } from 'ai'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const copy = {
   ru: {
@@ -11,67 +13,74 @@ const copy = {
     placeholder: 'Ask a question…', send: 'Send', thinking: 'Thinking…', error: 'AI is temporarily unavailable. Check the AI Gateway connection.',
     quick: ['Minimum order', 'Production time', 'Materials', 'Calculate an order'],
   },
+  uz: {
+    title: 'TEXTIME yordamchisi', online: 'Onlayn', hello: 'Assalomu alaykum! Kiyim ishlab chiqarish, materiallar yoki buyurtmangiz haqida savol bering.',
+    placeholder: 'Savolingizni yozing…', send: 'Yuborish', thinking: 'O‘ylayapman…', error: 'AI vaqtincha ishlamayapti. AI Gateway ulanishini tekshiring.',
+    quick: ['Minimal buyurtma', 'Ishlab chiqarish muddati', 'Materiallar', 'Buyurtma hisob-kitobi'],
+  },
+  zh: {
+    title: 'TEXTIME 助手', online: '在线', hello: '您好！您可以咨询服装生产、面料、订单或其他问题。',
+    placeholder: '请输入问题…', send: '发送', thinking: '思考中…', error: 'AI 暂时不可用，请检查 AI Gateway 连接。',
+    quick: ['最低订量', '生产周期', '面料', '计算订单'],
+  },
+  tr: {
+    title: 'TEXTIME Asistanı', online: 'Çevrimiçi', hello: 'Merhaba! Giyim üretimi, kumaşlar veya siparişiniz hakkında soru sorabilirsiniz.',
+    placeholder: 'Sorunuzu yazın…', send: 'Gönder', thinking: 'Düşünüyorum…', error: 'Yapay zeka geçici olarak kullanılamıyor. AI Gateway bağlantısını kontrol edin.',
+    quick: ['Minimum sipariş', 'Üretim süresi', 'Kumaşlar', 'Sipariş hesaplama'],
+  },
 }
+
+const textFromMessage = message => message.parts?.filter(part => part.type === 'text').map(part => part.text).join('') || ''
 
 const AiAssistant = ({ language }) => {
   const dictionary = copy[language] || copy.en
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const [isUnavailable, setIsUnavailable] = useState(false)
-  const [messages, setMessages] = useState([{ role: 'assistant', content: dictionary.hello }])
   const messagesRef = useRef(null)
+  const transport = useMemo(() => new DefaultChatTransport({ api: '/api/chat' }), [])
+  const initialMessages = useMemo(() => [{
+    id: `hello-${language}`,
+    role: 'assistant',
+    parts: [{ type: 'text', text: dictionary.hello }],
+  }], [dictionary.hello, language])
+
+  const { messages, setMessages, sendMessage, status, error, clearError } = useChat({
+    messages: initialMessages,
+    transport,
+  })
+  const isLoading = status === 'submitted' || status === 'streaming'
+  const isDisabled = isLoading || Boolean(error)
 
   useEffect(() => {
-    setMessages([{ role: 'assistant', content: dictionary.hello }])
-  }, [dictionary.hello])
+    clearError()
+    setMessages(initialMessages)
+  }, [clearError, initialMessages, setMessages])
 
   useEffect(() => {
     messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight, behavior: 'smooth' })
-  }, [messages])
+  }, [messages, error])
 
-  const sendMessage = async text => {
+  const submitMessage = text => {
     const question = text.trim()
-    if (!question || isLoading || isUnavailable) return
-    const history = [...messages, { role: 'user', content: question }]
-    setMessages([...history, { role: 'assistant', content: '' }])
+    if (!question || isDisabled) return
+    sendMessage({ text: question }, { body: { language } })
     setInput('')
-    setIsLoading(true)
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ language, messages: history.slice(-12) }),
-      })
-      if (!response.ok || !response.body) throw new Error('AI request failed')
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let answer = ''
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        answer += decoder.decode(value, { stream: true })
-        setMessages([...history, { role: 'assistant', content: answer }])
-      }
-    } catch {
-      setMessages([...history, { role: 'assistant', content: dictionary.error }])
-      setIsUnavailable(true)
-    } finally {
-      setIsLoading(false)
-    }
   }
 
   return <div className={`ai-assistant ${isOpen ? 'is-open' : ''}`}>
     {isOpen && <section className="ai-assistant__panel" aria-label={dictionary.title}>
       <div className="ai-assistant__header"><div><strong>{dictionary.title}</strong><span>{dictionary.online}</span></div><button type="button" onClick={() => setIsOpen(false)} aria-label="Close">×</button></div>
       <div className="ai-assistant__messages" ref={messagesRef} aria-live="polite">
-        {messages.map((message, index) => <p className={`ai-assistant__message is-${message.role}`} key={index}>{message.content || dictionary.thinking}</p>)}
+        {messages.map((message, index) => {
+          const text = textFromMessage(message)
+          return <p className={`ai-assistant__message is-${message.role}`} key={message.id || index}>{text || dictionary.thinking}</p>
+        })}
+        {error && <p className="ai-assistant__message is-assistant">{dictionary.error}</p>}
       </div>
-      <div className="ai-assistant__quick">{dictionary.quick.map(item => <button type="button" key={item} disabled={isLoading || isUnavailable} onClick={() => sendMessage(item)}>{item}</button>)}</div>
-      <form className="ai-assistant__form" onSubmit={event => { event.preventDefault(); sendMessage(input) }}>
-        <input value={input} maxLength="2000" disabled={isLoading || isUnavailable} onChange={event => setInput(event.target.value)} placeholder={dictionary.placeholder} aria-label={dictionary.placeholder} />
-        <button type="submit" disabled={isLoading || isUnavailable}>{isLoading ? '…' : dictionary.send}</button>
+      <div className="ai-assistant__quick">{dictionary.quick.map(item => <button type="button" key={item} disabled={isDisabled} onClick={() => submitMessage(item)}>{item}</button>)}</div>
+      <form className="ai-assistant__form" onSubmit={event => { event.preventDefault(); submitMessage(input) }}>
+        <input value={input} maxLength="2000" disabled={isDisabled} onChange={event => setInput(event.target.value)} placeholder={dictionary.placeholder} aria-label={dictionary.placeholder} />
+        <button type="submit" disabled={isDisabled}>{isLoading ? '…' : dictionary.send}</button>
       </form>
     </section>}
     <button className="ai-assistant__toggle" type="button" onClick={() => setIsOpen(open => !open)} aria-expanded={isOpen} aria-label={dictionary.title}><span>AI</span></button>

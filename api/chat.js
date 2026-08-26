@@ -1,4 +1,4 @@
-import { generateText } from 'ai'
+import { convertToModelMessages, streamText } from 'ai'
 
 export const maxDuration = 30
 
@@ -12,14 +12,27 @@ export async function POST(request) {
   let payload
   try { payload = await request.json() } catch { return new Response('Invalid JSON', { status: 400 }) }
   const messages = Array.isArray(payload.messages) ? payload.messages.slice(-12) : []
+  const language = typeof payload.language === 'string' ? payload.language : 'auto'
   const valid = messages.length > 0 && messages.every(message =>
-    ['user', 'assistant'].includes(message?.role) && typeof message.content === 'string' && message.content.length <= 2000,
+    ['user', 'assistant'].includes(message?.role) &&
+    Array.isArray(message.parts) &&
+    message.parts.every(part => part && typeof part.type === 'string' && (part.type !== 'text' || (typeof part.text === 'string' && part.text.length <= 2000))),
   )
   if (!valid) return new Response('Invalid messages', { status: 400 })
 
   try {
-    const { text } = await generateText({ model: 'openai/gpt-5.6-terra-fast', system, messages, abortSignal: AbortSignal.timeout(25000) })
-    return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+    const result = streamText({
+      model: process.env.AI_MODEL || 'openai/gpt-4o-mini',
+      system: `${system}\nCurrent site language: ${language}.`,
+      messages: await convertToModelMessages(messages),
+      abortSignal: AbortSignal.timeout(25000),
+      onError: ({ error }) => console.error('[api/chat] generation failed', error),
+    })
+
+    return result.toUIMessageStreamResponse({
+      originalMessages: messages,
+      onError: () => 'AI unavailable',
+    })
   } catch (error) {
     console.error('[api/chat] generation failed', error)
     return new Response('AI unavailable', { status: 503 })

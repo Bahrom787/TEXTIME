@@ -43,7 +43,6 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
   useEffect(() => {
     if (!isOpen) return
     const onKeyDown = event => {
-      if (event.key === 'Escape') onClose()
       if (event.key === 'ArrowLeft') goToVariant(-1)
       if (event.key === 'ArrowRight') goToVariant(1)
     }
