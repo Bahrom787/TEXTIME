@@ -1,4 +1,19 @@
-# React + Vite
+# TEXTIME
+
+B2B-сайт производителя одежды: каталог моделей, мультиязычный интерфейс, светлая и тёмная темы, материалы, Private Label, FAQ и форма расчёта оптовой партии.
+
+## Запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Production-сборка: `npm run build`. Публикация в GitHub Pages: `npm run deploy`.
+
+ИИ-помощник использует серверную функцию `/api/chat` и OpenAI через Vercel AI Gateway. Для локальной проверки запустите проект через `vercel dev`; на Vercel авторизация Gateway выполняется автоматически через OIDC. Обычный `vite` запускает интерфейс без серверной функции.
+
+## Основа
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

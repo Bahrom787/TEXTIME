@@ -3,11 +3,13 @@ import ProductCard from './ProductCard'
 import Products from './Products'
 import { getCatalogProducts } from '../../data/productGroups'
 import { getCatalogCopy } from '../../data/catalogTranslations'
+import useDialogFocus from './useDialogFocus'
 
 const Collection = ({ language = 'ru' }) => {
   const [showFullCatalog, setShowFullCatalog] = useState(false)
   const collectionProducts = getCatalogProducts().slice(0, 6)
   const catalogCopy = getCatalogCopy(language)
+  const dialogRef = useDialogFocus(showFullCatalog, () => setShowFullCatalog(false))
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', showFullCatalog)
@@ -66,7 +68,7 @@ const Collection = ({ language = 'ru' }) => {
 
       {showFullCatalog && (
         <div className="modal-overlay" onClick={() => setShowFullCatalog(false)}>
-          <div className="modal-content" onClick={event => event.stopPropagation()}>
+          <div className="modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="catalog-title" tabIndex="-1" onClick={event => event.stopPropagation()}>
             <button
               className="modal-close"
               onClick={() => setShowFullCatalog(false)}

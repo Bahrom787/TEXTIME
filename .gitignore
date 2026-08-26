@@ -23,3 +23,5 @@ ponytail
 *.njsproj
 *.sln
 *.sw?
+
+.vercel

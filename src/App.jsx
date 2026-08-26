@@ -7,6 +7,7 @@ import Collection from './components/Products/Collection'
 import BackToTop from './components/BackToTop/BackToTop'
 import AiAssistant from './components/AiAssistant/AiAssistant'
 import translations from './translations'
+import B2BSections from './components/Main/B2BSections'
 
 const titleByLanguage = {
   ru: 'TEXTIME — оптовое производство одежды',
@@ -17,8 +18,8 @@ const titleByLanguage = {
 }
 
 const App = () => {
-  const [theme, setTheme] = useState('light')
-  const [language, setLanguage] = useState('ru')
+  const [theme, setTheme] = useState(() => localStorage.getItem('textime-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
+  const [language, setLanguage] = useState(() => localStorage.getItem('textime-language') || 'ru')
   const locale = translations[language]
 
   useEffect(() => {
@@ -30,11 +31,13 @@ const App = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    localStorage.setItem('textime-theme', theme)
   }, [theme])
 
   useEffect(() => {
     document.documentElement.lang = language
     document.title = titleByLanguage[language] || titleByLanguage.ru
+    localStorage.setItem('textime-language', language)
   }, [language])
 
   useEffect(() => {
@@ -82,6 +85,7 @@ const App = () => {
       <Desc locale={locale} />
       <Main locale={locale} />
       <Collection locale={locale} language={language} />
+      <B2BSections language={language} />
       <Footer locale={locale} />
       <BackToTop />
       <AiAssistant language={language} />

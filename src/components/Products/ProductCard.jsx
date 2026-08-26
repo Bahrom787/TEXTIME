@@ -71,11 +71,16 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru' }) => {
             </p>
           )}
 
+          <p className="product-specs">Трикотаж · Плотность под заказ · MOQ уточняется · Доступен Private Label</p>
+
           <button
             className="price-button"
             onClick={() => setIsModalOpen(true)}
           >
             {catalogCopy.details}
+          </button>
+          <button className="quote-link" onClick={() => document.dispatchEvent(new CustomEvent('textime:quote', { detail: displayName }))}>
+            Рассчитать стоимость партии
           </button>
         </div>
       </div>

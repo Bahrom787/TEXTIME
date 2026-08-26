@@ -2585,6 +2585,7 @@ select:focus-visible {
   max-height: 260px;
   padding: 16px;
   overflow: auto;
+  overflow-x: hidden;
 }
 
 .ai-assistant__message {
@@ -2606,13 +2607,14 @@ select:focus-visible {
 
 .ai-assistant__quick {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 0 16px 14px;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .ai-assistant__quick button {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   border: 1px solid rgba(245, 178, 76, 0.45);
   border-radius: 999px;
   padding: 8px 11px;
@@ -2622,6 +2624,9 @@ select:focus-visible {
   font-weight: 700;
   cursor: pointer;
 }
+
+.ai-assistant__message { overflow-wrap: anywhere; }
+.ai-assistant button:disabled, .ai-assistant input:disabled { cursor: not-allowed; opacity: .55; }
 
 .ai-assistant__form {
   display: grid;
@@ -2916,4 +2921,44 @@ select:focus-visible {
   .eyebrow {
     letter-spacing: 0.12em;
   }
+}
+
+/* ===== B2B CONVERSION SECTIONS ===== */
+.hero__benefits { font-size: .9rem !important; font-weight: 700; letter-spacing: .03em; }
+.b2b-section { padding: 96px 0; }
+.b2b-section--muted { background: rgba(127, 127, 127, .07); }
+.b2b-section h2 { max-width: 760px; margin: 10px 0 36px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; }
+.b2b-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.b2b-card, .faq-list details { padding: 24px; border: 1px solid rgba(127, 127, 127, .2); border-radius: 16px; background: rgba(255, 255, 255, .55); }
+[data-theme="dark"] .b2b-card, [data-theme="dark"] .faq-list details { background: rgba(255, 255, 255, .04); }
+.b2b-card h3 { margin-bottom: 10px; }
+.b2b-card p, .private-label p, .quote-layout > div p, .faq-list p { color: #777; line-height: 1.65; }
+[data-theme="dark"] .b2b-card p, [data-theme="dark"] .private-label p, [data-theme="dark"] .quote-layout > div p, [data-theme="dark"] .faq-list p { color: #bbb; }
+.process-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.process-list li { display: grid; gap: 14px; font-weight: 700; line-height: 1.35; }
+.process-list span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #111; background: #f5c17a; }
+.private-label, .quote-layout { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
+.private-label h2 { margin-bottom: 18px; }
+.faq-list { display: grid; gap: 10px; max-width: 900px; }
+.faq-list summary { cursor: pointer; font-weight: 750; }
+.faq-list p { padding-top: 14px; }
+.quote-section { background: #151517; color: #fff; }
+.quote-layout { grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr); align-items: start; }
+.quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.quote-form label { display: grid; gap: 7px; font-size: .85rem; font-weight: 700; }
+.quote-form input, .quote-form select, .quote-form textarea { width: 100%; padding: 13px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; color: #fff; background: rgba(255,255,255,.07); }
+.quote-form option { color: #111; }
+.quote-form__wide { grid-column: 1 / -1; }
+.product-specs { margin: 12px 0; color: #777; font-size: .82rem; line-height: 1.45; }
+.quote-link { width: 100%; margin-top: 8px; padding: 10px; border: 0; color: inherit; background: transparent; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 800px) {
+  .b2b-section { padding: 68px 0; }
+  .process-list { grid-template-columns: 1fr 1fr; }
+  .private-label, .quote-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .process-list, .quote-form { grid-template-columns: 1fr; }
+  .quote-form__wide { grid-column: auto; }
+  .ai-assistant__panel { max-height: calc(100vh - 110px); }
 }

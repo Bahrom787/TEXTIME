@@ -52,7 +52,7 @@ const Products = ({ language = 'ru' }) => {
   return (
     <section className="products-section">
       <div className="container">
-        <h2>{catalogCopy.catalogTitle}</h2>
+        <h2 id="catalog-title">{catalogCopy.catalogTitle}</h2>
 
         <div className="products-filters">
           <div className="filter-group">

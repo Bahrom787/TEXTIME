@@ -4,6 +4,7 @@ import {
   translateProductName,
   translateType,
 } from '../../data/catalogTranslations'
+import useDialogFocus from './useDialogFocus'
 
 const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, language = 'ru' }) => {
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(initialVariantIndex)
@@ -15,6 +16,7 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
   const displayType = selectedVariant ? selectedVariant.type : product?.type
   const displayName = product ? translateProductName(product, language) : ''
   const telegramUrl = 'https://t.me/mbbrand2026'
+  const dialogRef = useDialogFocus(isOpen, onClose)
 
   useEffect(() => {
     setSelectedVariantIndex(initialVariantIndex)
@@ -54,7 +56,7 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
 
   return (
     <div className="product-modal-overlay" onClick={onClose}>
-      <div className="product-modal-content" onClick={event => event.stopPropagation()}>
+      <div className="product-modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`product-title-${product.id}`} tabIndex="-1" onClick={event => event.stopPropagation()}>
         <button className="modal-close-btn" onClick={onClose} aria-label={catalogCopy.close}>×</button>
 
         <div className="product-modal-body">
@@ -83,7 +85,7 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
           </div>
 
           <div className="product-modal-info">
-            <h2>{displayName}</h2>
+            <h2 id={`product-title-${product.id}`}>{displayName}</h2>
 
             <p className="product-modal-category">{translateType(displayType, language)}</p>
 
