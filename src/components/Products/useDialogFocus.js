@@ -16,7 +16,7 @@ export default function useDialogFocus(isOpen, onClose) {
       if (event.key !== 'Tab') return
       const items = [...dialog.querySelectorAll('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(item => !item.disabled)
       if (!items.length) return event.preventDefault()
-      const [first, last] = [items[0], items.at(-1)]
+      const [first, last] = [items[0], items[items.length - 1]]
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import '../../assets/css/main.css'
 
 const BackToTop = () => {
   const [visible, setVisible] = useState(false)

@@ -28,7 +28,8 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
     document.body.classList.add('no-scroll')
 
     return () => {
-      if (!document.querySelector('.modal-overlay')) {
+      const hasAnyOverlay = document.querySelector('.modal-overlay, .product-modal-overlay')
+      if (!hasAnyOverlay) {
         document.body.classList.remove('no-scroll')
       }
     }

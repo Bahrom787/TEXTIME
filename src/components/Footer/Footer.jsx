@@ -1,4 +1,3 @@
-import '../../assets/css/main.css'
 import { facebook, instagram, mail, telegram, whatsapp } from '../../assets/image'
 
 const Footer = ({ locale }) => {
@@ -15,7 +14,7 @@ const Footer = ({ locale }) => {
         <div className="footer__contacts">
           <a href={`mailto:${locale.footer.email}`} className="footer__link">{locale.footer.email}</a>
           {locale.footer.phones.map((phone, index) => (
-            <a key={index} href={`tel:${phone.replace(/\s/g, '')}`} className="footer__link">{phone}</a>
+            <a key={index} href={`tel:${phone.replace(/\D/g, '')}`} className="footer__link">{phone}</a>
           ))}
           <p className="footer__address">{locale.footer.address}</p>
         </div>

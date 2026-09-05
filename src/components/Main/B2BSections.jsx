@@ -5,7 +5,7 @@ const B2BSections = ({ locale, selectedModel = '', onModelChange = () => {} }) =
   const submit = event => {
     event.preventDefault()
     const body = [...new FormData(event.currentTarget)].map(([key, value]) => `${key}: ${value}`).join('\n')
-    window.location.href = `mailto:textime.info@gmail.com?subject=${encodeURIComponent(b2b.quote.subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:bakhriddin.r@gmail.com?subject=${encodeURIComponent(b2b.quote.subject)}&body=${encodeURIComponent(body)}`
   }
 
   return <>

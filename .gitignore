@@ -7,11 +7,27 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
 node_modules
 dist
 dist-ssr
 ponytail
 *.local
+coverage
+.vite
+*.tsbuildinfo
+
+# Diff and temporary files
+*.diff
+*.patch
+tmp
+temp
 
 # Editor directories and files
 .vscode/*

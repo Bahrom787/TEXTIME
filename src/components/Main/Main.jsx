@@ -1,4 +1,4 @@
-import '../../assets/css/main.css'
+
 
 const Main = ({ locale }) => {
   return (

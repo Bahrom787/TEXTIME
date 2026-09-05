@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import '../../assets/css/main.css'
 
 const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) => {
   const [isLangOpen, setIsLangOpen] = useState(false)

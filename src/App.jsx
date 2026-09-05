@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Navbar from './components/Header/Navbar'
 import Main from './components/Main/Main'
 import Footer from './components/Footer/Footer'
@@ -19,17 +19,42 @@ const titleByLanguage = {
 
 const ogLocaleByLanguage = { ru: 'ru_RU', en: 'en_US', uz: 'uz_UZ', zh: 'zh_CN', tr: 'tr_TR' }
 
+const getStoredTheme = () => {
+  if (typeof window === 'undefined') return 'light'
+
+  const savedTheme = localStorage.getItem('textime-theme')
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    return savedTheme
+  }
+
+  const prefersDark = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)').matches
+    : false
+
+  return prefersDark ? 'dark' : 'light'
+}
+
+const getStoredLanguage = () => {
+  if (typeof window === 'undefined') return 'ru'
+
+  const savedLanguage = localStorage.getItem('textime-language')
+  return savedLanguage && translations[savedLanguage] ? savedLanguage : 'ru'
+}
+
 const App = () => {
-  const [theme, setTheme] = useState(() => localStorage.getItem('textime-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
-  const [language, setLanguage] = useState(() => localStorage.getItem('textime-language') || 'ru')
+  const [theme, setTheme] = useState(getStoredTheme)
+  const [language, setLanguage] = useState(getStoredLanguage)
   const [quoteModel, setQuoteModel] = useState('')
-  const locale = translations[language]
+  const locale = useMemo(() => translations[language] ?? translations.ru, [language])
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
-    window.scrollTo(0, 0)
+
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
   }, [])
 
   useEffect(() => {
@@ -38,20 +63,31 @@ const App = () => {
   }, [theme])
 
   useEffect(() => {
-    document.documentElement.lang = language
     const title = titleByLanguage[language] || titleByLanguage.ru
+    const description = locale?.hero?.description || ''
+
+    document.documentElement.lang = language
     document.title = title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', locale.hero.description)
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', locale.hero.description)
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', ogLocaleByLanguage[language] || 'ru_RU')
+
+    const metaDescription = document.querySelector('meta[name="description"]')
+    const metaOgTitle = document.querySelector('meta[property="og:title"]')
+    const metaOgDescription = document.querySelector('meta[property="og:description"]')
+    const metaOgLocale = document.querySelector('meta[property="og:locale"]')
+
+    metaDescription?.setAttribute('content', description)
+    metaOgTitle?.setAttribute('content', title)
+    metaOgDescription?.setAttribute('content', description)
+    metaOgLocale?.setAttribute('content', ogLocaleByLanguage[language] || 'ru_RU')
+
     localStorage.setItem('textime-language', language)
-  }, [language, locale.hero.description])
+  }, [language, locale])
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(
       '.about__text-block, .about__item, .collection-header, .product-card, .footer__wrapper',
     )
+
+    if (!revealItems.length) return
 
     if (!('IntersectionObserver' in window)) {
       revealItems.forEach(item => item.classList.add('is-revealed'))
@@ -62,6 +98,7 @@ const App = () => {
       entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return
+
           entry.target.classList.add('is-revealed')
           observer.unobserve(entry.target)
         })
@@ -75,7 +112,7 @@ const App = () => {
     })
 
     return () => observer.disconnect()
-  }, [language])
+  }, [])
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
@@ -83,7 +120,11 @@ const App = () => {
 
   const requestQuote = model => {
     setQuoteModel(model)
-    requestAnimationFrame(() => document.querySelector('#quote')?.scrollIntoView({ behavior: 'smooth' }))
+
+    requestAnimationFrame(() => {
+      const quoteSection = document.getElementById('quote')
+      quoteSection?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   return (

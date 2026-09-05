@@ -1,4 +1,4 @@
-import '../../assets/css/main.css'
+
 
 const Desc = ({ locale }) => {
   const { hero } = locale

@@ -1,11 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 
-// https://vite.dev/config/
+const repoBasePath = process.env.VITE_BASE_PATH || (process.env.GITHUB_ACTIONS ? '/TEXTIME/' : '/')
+
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || (process.env.VERCEL ? '/' : '/TEXTIME/'),
+  base: repoBasePath,
   plugins: [react()],
   css: {
-    devSourcemap: true
-  }
+    devSourcemap: true,
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/test/setup.js',
+    css: true,
+  },
 })

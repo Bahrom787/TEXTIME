@@ -1,11 +1,17 @@
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './assets/css/fonts.css'
 import './assets/css/main.css'
 import App from './App.jsx'
 
+const rootElement = document.getElementById('root')
 
-createRoot(document.getElementById('root')).render(
-  <>
+if (!rootElement) {
+  throw new Error('Root element #root not found')
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
     <App />
-  </>
+  </StrictMode>,
 )

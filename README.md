@@ -2,26 +2,63 @@
 
 B2B-сайт производителя одежды: каталог моделей, мультиязычный интерфейс, светлая и тёмная темы, материалы, Private Label, FAQ и форма расчёта оптовой партии.
 
-## Запуск
+## Быстрый старт
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production-сборка: `npm run build`. Публикация в GitHub Pages: `npm run deploy`.
+Для локальной разработки проект работает через Vite. Для продакшн-сборки:
 
-ИИ-помощник использует серверную функцию `/api/chat` и OpenAI через Vercel AI Gateway. GitHub Pages не запускает серверные функции, поэтому для опубликованной на Pages версии задайте `VITE_AI_API_URL` адресом отдельного Vercel deployment, например `https://textime-api.vercel.app/api/chat`. Переменные `AI_GATEWAY_API_KEY` и `AI_MODEL` должны храниться только на Vercel. Для локальной проверки запустите проект через `vercel dev`; обычный `vite` запускает интерфейс без серверной функции.
+```bash
+npm run build
+```
 
-## Основа
+Для деплоя на GitHub Pages:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+```bash
+npm run deploy
+```
 
-Currently, two official plugins are available:
+## Переменные окружения
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Скопируйте `.env.example` в `.env` и заполните значения:
 
-## Expanding the ESLint configuration
+```bash
+cp .env.example .env
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Поддерживаемые переменные:
+
+- `VITE_AI_API_URL` — endpoint для AI-помощника, например `/api/chat` или отдельный Vercel endpoint.
+- `VITE_BASE_PATH` — базовый путь для сборки и деплоя, например `/TEXTIME/` для GitHub Pages.
+- `AI_GATEWAY_API_KEY` — секретный ключ для AI Gateway, хранится только на серверной стороне.
+- `AI_MODEL` — выбранная модель AI Gateway.
+
+> GitHub Pages не поддерживает серверные функции. Для продакшн-версии с AI используйте отдельный Vercel deployment или внешний API endpoint.
+
+## Локальная разработка
+
+- Установка зависимостей: `npm install`
+- Запуск dev-сервера: `npm run dev -- --host 0.0.0.0`
+- Проверка качества кода: `npm run lint`
+- Проверка типов: `npm run typecheck`
+- Запуск тестов: `npm run test:run`
+
+## Важные требования
+
+- Node.js 20+
+- npm 10+
+- Для серверной части AI используйте Vercel/другой backend, так как статический хостинг не умеет выполнять серверные функции.
+
+## CI/CD
+
+В проекте предусмотрен GitHub Actions workflow для автоматической установки зависимостей, запуска линтера и сборки проекта при push/PR.
+
+## Структура
+
+- `src/` — фронтенд-логика и компоненты
+- `api/` — серверные функции для AI/поддержки
+- `public/` — статические ассеты
+- `.github/workflows/` — CI/CD
