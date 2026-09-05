@@ -8,17 +8,35 @@ Never invent prices, minimum quantities, lead times, certifications or completed
 For an estimate, collect product type, quantity, sizes, color, fabric/GSM, branding, destination country and contact details.
 You may answer general questions outside TEXTIME normally. Be concise, helpful and answer in the user's language.`
 
+const supportedLanguages = new Set(['ru', 'en', 'uz', 'zh', 'tr'])
+const maxBodyBytes = 64 * 1024
+const maxMessages = 12
+const maxTextLength = 2000
+
+const isTextPart = part => (
+  part && part.type === 'text' && typeof part.text === 'string' && part.text.length <= maxTextLength
+)
+
 export async function POST(request) {
+  const contentLength = Number(request.headers.get('content-length') || 0)
+  if (contentLength > maxBodyBytes) return new Response('Request too large', { status: 413 })
+
   let payload
   try { payload = await request.json() } catch { return new Response('Invalid JSON', { status: 400 }) }
-  const messages = Array.isArray(payload.messages) ? payload.messages.slice(-12) : []
-  const language = typeof payload.language === 'string' ? payload.language : 'auto'
-  const valid = messages.length > 0 && messages.every(message =>
+  const messages = Array.isArray(payload?.messages) ? payload.messages.slice(-maxMessages) : []
+  const language = supportedLanguages.has(payload?.language) ? payload.language : 'auto'
+  const valid = messages.length > 0 && messages.length <= maxMessages && messages.every(message =>
     ['user', 'assistant'].includes(message?.role) &&
     Array.isArray(message.parts) &&
-    message.parts.every(part => part && typeof part.type === 'string' && (part.type !== 'text' || (typeof part.text === 'string' && part.text.length <= 2000))),
+    message.parts.length > 0 &&
+    message.parts.every(isTextPart),
   )
   if (!valid) return new Response('Invalid messages', { status: 400 })
+
+  if (!process.env.AI_GATEWAY_API_KEY) {
+    console.error('[api/chat] AI_GATEWAY_API_KEY is not configured')
+    return new Response('AI unavailable', { status: 503 })
+  }
 
   try {
     const result = streamText({
