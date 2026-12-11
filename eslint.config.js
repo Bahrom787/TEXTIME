@@ -22,6 +22,7 @@ export default defineConfig([
         it: 'readonly',
         expect: 'readonly',
         test: 'readonly',
+        vi: 'readonly',
         beforeEach: 'readonly',
         afterEach: 'readonly',
       },

@@ -7,6 +7,7 @@ import {
   translateProductName,
   translateType,
 } from '../../data/catalogTranslations'
+import { getSiteCopy } from '../../i18n/siteCopy'
 
 const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const [selectedGender, setSelectedGender] = useState('all')
@@ -14,6 +15,7 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const [searchTerm, setSearchTerm] = useState('')
 
   const catalogCopy = getCatalogCopy(language)
+  const siteCopy = getSiteCopy(language).catalog
   const groupedProducts = useMemo(() => getCatalogProducts(), [])
   const genders = useMemo(
     () =>
@@ -38,12 +40,14 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
       const productTypes = product.typeOptions || [product.type]
       const translatedName = translateProductName(product, language).toLowerCase()
       const translatedTypes = productTypes.map(type => translateType(type, language).toLowerCase())
+      const article = (product.article || '').toLowerCase()
       const genderMatch = selectedGender === 'all' || productGenders.includes(selectedGender)
       const typeMatch = selectedType === 'all' || productTypes.includes(selectedType)
       const searchMatch =
         !normalizedSearch ||
         translatedName.includes(normalizedSearch) ||
-        translatedTypes.some(type => type.includes(normalizedSearch))
+        translatedTypes.some(type => type.includes(normalizedSearch)) ||
+        (article && article.replace(/[\s-]/g, '').includes(normalizedSearch.replace(/[\s-]/g, '')))
 
       return genderMatch && typeMatch && searchMatch
     })
@@ -56,8 +60,9 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
 
         <div className="products-filters">
           <div className="filter-group">
-            <label>{catalogCopy.category}</label>
+            <label htmlFor="catalog-category">{catalogCopy.category}</label>
             <select
+              id="catalog-category"
               value={selectedGender}
               onChange={event => setSelectedGender(event.target.value)}
             >
@@ -71,8 +76,9 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
           </div>
 
           <div className="filter-group">
-            <label>{catalogCopy.productType}</label>
+            <label htmlFor="catalog-type">{catalogCopy.productType}</label>
             <select
+              id="catalog-type"
               value={selectedType}
               onChange={event => setSelectedType(event.target.value)}
             >
@@ -86,17 +92,18 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
           </div>
 
           <div className="filter-group">
-            <label>{catalogCopy.search}</label>
+            <label htmlFor="catalog-search">{catalogCopy.search}</label>
             <input
-              type="text"
-              placeholder={catalogCopy.searchPlaceholder}
+              id="catalog-search"
+              type="search"
+              placeholder={siteCopy.searchPlaceholder}
               value={searchTerm}
               onChange={event => setSearchTerm(event.target.value)}
             />
           </div>
         </div>
 
-        <div className="products-count">
+        <div className="products-count" aria-live="polite">
           {catalogCopy.found} {filteredProducts.length}
         </div>
 

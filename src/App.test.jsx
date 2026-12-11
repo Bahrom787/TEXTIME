@@ -33,3 +33,13 @@ describe('App', () => {
     expect(screen.getByText(locale.footer.copyright)).toBeInTheDocument()
   })
 })
+
+describe('contacts', () => {
+  it('hides social icons the firm has no page for and keeps working contacts', () => {
+    render(<App />)
+    expect(screen.queryByRole('link', { name: 'Facebook' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Instagram' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/BakhriddinB')
+    expect(screen.getByRole('link', { name: '+998 97 750 00 55' })).toHaveAttribute('href', 'tel:+998977500055')
+  })
+})

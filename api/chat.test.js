@@ -29,3 +29,12 @@ describe('POST /api/chat validation', () => {
     expect(response.status).toBe(503)
   })
 })
+describe('CORS for the GitHub Pages build', () => {
+  it('answers the preflight only for allowed origins', async () => {
+    const { OPTIONS } = await import('./chat.js')
+    const allowed = OPTIONS(new Request('http://localhost/api/chat', { method: 'OPTIONS', headers: { origin: 'https://bahrom787.github.io' } }))
+    expect(allowed.headers.get('access-control-allow-origin')).toBe('https://bahrom787.github.io')
+    const other = OPTIONS(new Request('http://localhost/api/chat', { method: 'OPTIONS', headers: { origin: 'https://evil.example' } }))
+    expect(other.headers.get('access-control-allow-origin')).toBeNull()
+  })
+})

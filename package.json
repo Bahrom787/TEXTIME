@@ -9,10 +9,11 @@
     "npm": ">=10"
   },
   "scripts": {
-    "predeploy": "npm run build",
+    "predeploy": "npm run build:pages",
     "deploy": "gh-pages -d dist",
     "dev": "vite",
     "build": "vite build",
+    "build:pages": "vite build --mode pages",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

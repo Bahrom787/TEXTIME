@@ -1,4 +1,5 @@
 import { products } from './products'
+import { getProductSpecs } from './productSpecs'
 
 const variantGroups = [
   [1, 2, 3, 4, 5, 6, 7],
@@ -54,6 +55,11 @@ const mergeProducts = ids => {
   }
 }
 
+const withSpecs = product => {
+  const { article = '', composition = '', density = '', moq = '', colorNames = [] } = getProductSpecs(product.id)
+  return { ...product, article, composition, density, moq, colorNames }
+}
+
 export const catalogProducts = [
   ...variantGroups.map(mergeProducts).filter(Boolean),
   ...products
@@ -65,6 +71,6 @@ export const catalogProducts = [
       genderOptions: product.gender ? [product.gender] : [],
       typeOptions: product.type ? [product.type] : [],
     })),
-].sort((a, b) => a.id - b.id)
+].map(withSpecs).sort((a, b) => a.id - b.id)
 
 export const getCatalogProducts = () => catalogProducts

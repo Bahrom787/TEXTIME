@@ -1,26 +1,28 @@
-import { useEffect, useState } from 'react'
-import {
-  getCatalogCopy,
-  translateProductName,
-  translateType,
-} from '../../data/catalogTranslations'
+import { useEffect } from 'react'
+import ProductSpecs from './ProductSpecs'
+import { getColorName } from './productQuote'
+import { getCatalogCopy, translateProductName, translateType } from '../../data/catalogTranslations'
+import { getSiteCopy } from '../../i18n/siteCopy'
 import useDialogFocus from './useDialogFocus'
 
-const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, language = 'ru' }) => {
-  const [selectedVariantIndex, setSelectedVariantIndex] = useState(initialVariantIndex)
-
+const ProductModal = ({
+  product,
+  isOpen,
+  onClose,
+  selectedVariantIndex = 0,
+  onVariantChange = () => {},
+  onQuoteRequest = () => {},
+  language = 'ru',
+}) => {
   const catalogCopy = getCatalogCopy(language)
+  const copy = getSiteCopy(language).catalog
   const hasVariants = product && product.variants && product.variants.length > 1
   const selectedVariant = hasVariants ? product.variants[selectedVariantIndex] : null
   const displayImage = selectedVariant ? selectedVariant.image : product?.image
   const displayType = selectedVariant ? selectedVariant.type : product?.type
   const displayName = product ? translateProductName(product, language) : ''
-  const telegramUrl = 'https://t.me/mbbrand2026'
+  const selectedColor = product ? getColorName(product, selectedVariantIndex, language) : ''
   const dialogRef = useDialogFocus(isOpen, onClose)
-
-  useEffect(() => {
-    setSelectedVariantIndex(initialVariantIndex)
-  }, [initialVariantIndex, product?.id])
 
   useEffect(() => {
     if (!isOpen) return
@@ -38,49 +40,35 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
   const goToVariant = direction => {
     if (!hasVariants) return
     const total = product.variants.length
-    setSelectedVariantIndex(prev => (prev + direction + total) % total)
+    onVariantChange((selectedVariantIndex + direction + total) % total)
   }
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen || !hasVariants) return
     const onKeyDown = event => {
+      if (event.target instanceof HTMLElement && event.target.matches('input, textarea, select')) return
       if (event.key === 'ArrowLeft') goToVariant(-1)
       if (event.key === 'ArrowRight') goToVariant(1)
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, hasVariants, product])
+  })
 
   if (!isOpen || !product) return null
 
   return (
     <div className="product-modal-overlay" onClick={onClose}>
       <div className="product-modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`product-title-${product.id}`} tabIndex="-1" onClick={event => event.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label={catalogCopy.close}>×</button>
+        <button type="button" className="modal-close-btn" onClick={onClose} aria-label={catalogCopy.close}>×</button>
 
         <div className="product-modal-body">
           <div className="product-modal-image">
             {hasVariants && (
-              <button
-                type="button"
-                className="modal-nav prev"
-                onClick={() => goToVariant(-1)}
-                aria-label={catalogCopy.color}
-              >
-                ‹
-              </button>
+              <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={catalogCopy.color}>‹</button>
             )}
-            <img src={displayImage} alt={displayName} loading="lazy" decoding="async" />
+            <img src={displayImage} alt={displayName} decoding="async" />
             {hasVariants && (
-              <button
-                type="button"
-                className="modal-nav next"
-                onClick={() => goToVariant(1)}
-                aria-label={catalogCopy.color}
-              >
-                ›
-              </button>
+              <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={catalogCopy.color}>›</button>
             )}
           </div>
 
@@ -92,18 +80,19 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
             {hasVariants && (
               <div className="product-modal-section">
                 <strong>{catalogCopy.color}</strong>
-                <p>{catalogCopy.colorLabel(selectedVariantIndex)}</p>
-                <div className="modal-color-options" aria-label={catalogCopy.color}>
+                <p>{selectedColor}</p>
+                <div className="modal-color-options" role="group" aria-label={catalogCopy.color}>
                   {product.variants.map((variant, index) => {
-                    const colorLabel = catalogCopy.colorLabel(index)
+                    const colorLabel = getColorName(product, index, language)
 
                     return (
                       <button
                         key={variant.id}
                         type="button"
                         className={`color-option ${index === selectedVariantIndex ? 'active' : ''}`}
-                        onClick={() => setSelectedVariantIndex(index)}
+                        onClick={() => onVariantChange(index)}
                         aria-label={colorLabel}
+                        aria-pressed={index === selectedVariantIndex}
                         title={colorLabel}
                       >
                         <img src={variant.image} alt="" loading="lazy" decoding="async" />
@@ -114,21 +103,11 @@ const ProductModal = ({ product, isOpen, onClose, initialVariantIndex = 0, langu
               </div>
             )}
 
-            {product.sizes && product.sizes.length > 0 && (
-              <div className="product-modal-section">
-                <strong>{catalogCopy.sizes}</strong>
-                <p>{product.sizes.join(', ')}</p>
-              </div>
-            )}
+            <ProductSpecs product={product} language={language} detailed className="product-spec-list product-modal-section" />
 
-            <a
-              href={telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-price-button"
-            >
-              {catalogCopy.price}
-            </a>
+            <button type="button" className="modal-price-button" onClick={onQuoteRequest}>
+              {copy.requestQuote}
+            </button>
           </div>
         </div>
       </div>

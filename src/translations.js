@@ -1,3 +1,5 @@
+import { contacts } from './config/contacts'
+
 const translations = {
   ru: {
     nav: {
@@ -14,8 +16,8 @@ const translations = {
       title: 'Производство одежды оптом под вашим брендом',
       description: 'Шьём партии для брендов, магазинов и оптовых заказчиков — от образца до контроля качества и отправки.',
       benefits: 'Собственное производство · Оптовые партии · Private Label · Контроль качества',
-      quoteBtn: 'Рассчитать стоимость партии',
-      primaryBtn: 'Посмотреть коллекцию',
+      quoteBtn: 'Запросить расчёт',
+      primaryBtn: 'Посмотреть каталог',
       ghostBtn: 'Заказать образец'
     },
     about: {
@@ -85,7 +87,7 @@ const translations = {
       },
       quote: {
         sectionLabel: 'Заявка',
-        title: 'Рассчитать стоимость партии',
+        title: 'Запросить расчёт партии',
         description: 'Заполните основные параметры. Менеджер уточнит детали и подготовит расчёт.',
         subject: 'Расчёт партии TEXTIME',
         submit: 'Отправить заявку',
@@ -144,8 +146,8 @@ const translations = {
     footer: {
       title: 'Свяжитесь с TEXTIME',
       description: 'Мы помогаем создать одежду на заказ: от разработки модели до готового гардероба. От образцов до серийного производства.',
-      email: 'bakhriddin.r@gmail.com',
-      phones: ['+998 97 750 00 55', '+998 91 132 00 55'],
+      email: contacts.email,
+      phones: contacts.phones,
       address: 'г. Ташкент, Учтепинский район, улица Дилкаш-2',
       copyright: '© 2026 TEXTIME — Вдохновляем одежду.'
     }
@@ -165,8 +167,8 @@ const translations = {
       title: 'Wholesale clothing production under your brand',
       description: 'We sew batches for brands, stores, and wholesale buyers — from sample to quality control and shipping.',
       benefits: 'Own production · Wholesale batches · Private Label · Quality control',
-      quoteBtn: 'Calculate batch cost',
-      primaryBtn: 'View Collection',
+      quoteBtn: 'Request a quote',
+      primaryBtn: 'View catalog',
       ghostBtn: 'Request Sample'
     },
     about: {
@@ -295,8 +297,8 @@ const translations = {
     footer: {
       title: 'Contact TEXTIME',
       description: 'We help create made-to-order fashion: from fabric selection to production. From samples to launch.',
-      email: 'bakhriddin.r@gmail.com',
-      phones: ['+998 97 750 00 55', '+998 91 132 00 55'],
+      email: contacts.email,
+      phones: contacts.phones,
       address: 'Tashkent, Uchtepa district, Dilkash-2 street',
       copyright: '© 2026 TEXTIME — Inspired by clothing.'
     }
@@ -316,8 +318,8 @@ const translations = {
       title: 'Brendingiz uchun ulgurji kiyim ishlab chiqarish',
       description: 'Brendlar, do‘konlar va ulgurji buyurtmachilar uchun partiyalar tikamiz — namunadan sifat nazorati va jo‘natishgacha.',
       benefits: 'O‘z ishlab chiqarishimiz · Ulgurji partiyalar · Private Label · Sifat nazorati',
-      quoteBtn: 'Partiya narxini hisoblash',
-      primaryBtn: 'Kolleksiyani ko‘rish',
+      quoteBtn: 'Hisob-kitob so‘rash',
+      primaryBtn: 'Katalogni ko‘rish',
       ghostBtn: 'Namuna so‘rash'
     },
     about: {
@@ -446,8 +448,8 @@ const translations = {
     footer: {
       title: 'TEXTIME bilan bog‘laning',
       description: 'Biz buyurtma kiyim yaratishda yordam beramiz: modeldan tortib tayyor mahsulotgacha. Namunalardan ishlab chiqarishgacha.',
-      email: 'bakhriddin.r@gmail.com',
-      phones: ['+998 97 750 00 55', '+998 91 132 00 55'],
+      email: contacts.email,
+      phones: contacts.phones,
       address: 'Toshkent, Uch­tepa tumani, Dilkash-2 ko‘chasi',
       copyright: '© 2026 TEXTIME — To‘qimachilikdan ilhomlangan.'
     }
@@ -467,8 +469,8 @@ const translations = {
       title: '为您的品牌批量生产服装',
       description: '我们为品牌、商店和批发客户缝制批量服装，从样品到质量控制和发货全程支持。',
       benefits: '自有生产 · 批量订单 · Private Label · 质量控制',
-      quoteBtn: '计算批量成本',
-      primaryBtn: '查看系列',
+      quoteBtn: '申请报价',
+      primaryBtn: '查看目录',
       ghostBtn: '申请样品'
     },
     about: {
@@ -597,8 +599,8 @@ const translations = {
     footer: {
       title: '联系我们',
       description: '我们帮助您制作定制服装：从面料选择到生产。样品到量产，一站式支持。',
-      email: 'bakhriddin.r@gmail.com',
-      phones: ['+998 97 750 00 55', '+998 91 132 00 55'],
+      email: contacts.email,
+      phones: contacts.phones,
       address: '塔什干，乌切佩区，迪尔卡什-2街',
       copyright: '© 2026 TEXTIME — 服装灵感。'
     }
@@ -618,8 +620,8 @@ const translations = {
       title: 'Markanız için toptan kıyafet üretimi',
       description: 'Markalar, mağazalar ve toptan müşteriler için numuneden kalite kontrol ve gönderime kadar partiler dikiyoruz.',
       benefits: 'Kendi üretimimiz · Toptan partiler · Private Label · Kalite kontrol',
-      quoteBtn: 'Parti maliyetini hesapla',
-      primaryBtn: 'Koleksiyonu Gör',
+      quoteBtn: 'Teklif iste',
+      primaryBtn: 'Kataloğu gör',
       ghostBtn: 'Numune İste'
     },
     about: {
@@ -748,8 +750,8 @@ const translations = {
     footer: {
       title: 'TEXTIME ile iletişime geçin',
       description: 'Numuneden üretime kadar özel dikim moda konusunda size yardımcı oluyoruz.',
-      email: 'bakhriddin.r@gmail.com',
-      phones: ['+998 97 750 00 55', '+998 91 132 00 55'],
+      email: contacts.email,
+      phones: contacts.phones,
       address: 'Taşkent, Uchtepa bölgesi, Dilkaş-2 sokağı',
       copyright: '© 2026 TEXTIME — Tekstilden ilham aldı.'
     }

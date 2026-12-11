@@ -11,23 +11,14 @@ const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const catalogCopy = getCatalogCopy(language)
   const dialogRef = useDialogFocus(showFullCatalog, () => setShowFullCatalog(false))
 
-  const requestQuote = model => {
+  const requestQuote = selection => {
     setShowFullCatalog(false)
-    onQuoteRequest(model)
+    onQuoteRequest(selection)
   }
 
   useEffect(() => {
     document.body.classList.toggle('no-scroll', showFullCatalog)
     return () => document.body.classList.remove('no-scroll')
-  }, [showFullCatalog])
-
-  useEffect(() => {
-    if (!showFullCatalog) return
-    const onKeyDown = event => {
-      if (event.key === 'Escape') setShowFullCatalog(false)
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
   }, [showFullCatalog])
 
   return (
@@ -47,6 +38,7 @@ const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
 
           <div className="catalog-footer">
             <button
+              type="button"
               className="catalog-button"
               onClick={() => setShowFullCatalog(true)}
             >
@@ -75,6 +67,7 @@ const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
         <div className="modal-overlay" onClick={() => setShowFullCatalog(false)}>
           <div className="modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="catalog-title" tabIndex="-1" onClick={event => event.stopPropagation()}>
             <button
+              type="button"
               className="modal-close"
               onClick={() => setShowFullCatalog(false)}
               aria-label={catalogCopy.close}

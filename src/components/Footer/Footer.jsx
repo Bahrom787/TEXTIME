@@ -1,8 +1,14 @@
+import { contacts } from '../../config/contacts'
 import { facebook, instagram, mail, telegram, whatsapp } from '../../assets/image'
 
 const Footer = ({ locale }) => {
-  const whatsappNumber = (locale.footer.phones[0] || '').replace(/\D/g, '')
-  const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : 'https://web.whatsapp.com/'
+  const socialLinks = [
+    { href: contacts.facebook, icon: facebook, label: 'Facebook' },
+    { href: contacts.instagram, icon: instagram, label: 'Instagram' },
+    { href: contacts.telegram, icon: telegram, label: 'Telegram' },
+    { href: contacts.email ? `mailto:${contacts.email}` : '', icon: mail, label: 'Email', internal: true },
+    { href: contacts.whatsapp, icon: whatsapp, label: 'WhatsApp' },
+  ].filter(link => link.href)
 
   return (
     <footer id="contact">
@@ -13,17 +19,19 @@ const Footer = ({ locale }) => {
         </div>
         <div className="footer__contacts">
           <a href={`mailto:${locale.footer.email}`} className="footer__link">{locale.footer.email}</a>
-          {locale.footer.phones.map((phone, index) => (
-            <a key={index} href={`tel:${phone.replace(/\D/g, '')}`} className="footer__link">{phone}</a>
+          {locale.footer.phones.map(phone => (
+            <a key={phone} href={`tel:+${phone.replace(/\D/g, '')}`} className="footer__link">{phone}</a>
           ))}
           <p className="footer__address">{locale.footer.address}</p>
         </div>
         <ul className="contact">
-          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src={facebook} alt="Facebook" loading="lazy" decoding="async" /></a></li>
-          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src={instagram} alt="Instagram" loading="lazy" decoding="async" /></a></li>
-          <li><a href="https://t.me/BakhriddinB" target="_blank" rel="noopener noreferrer"><img src={telegram} alt="Telegram" loading="lazy" decoding="async" /></a></li>
-          <li><a href={`mailto:${locale.footer.email}`}><img src={mail} alt="Email" loading="lazy" decoding="async" /></a></li>
-          <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><img src={whatsapp} alt="WhatsApp" loading="lazy" decoding="async" /></a></li>
+          {socialLinks.map(link => (
+            <li key={link.label}>
+              <a href={link.href} {...(link.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })} aria-label={link.label}>
+                <img src={link.icon} alt="" loading="lazy" decoding="async" />
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <p className="footer__copy">{locale.footer.copyright}</p>

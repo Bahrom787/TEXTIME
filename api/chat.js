@@ -13,16 +13,40 @@ const maxBodyBytes = 64 * 1024
 const maxMessages = 12
 const maxTextLength = 2000
 
+// Sites on other origins (the GitHub Pages build) that may call this endpoint from the browser.
+const allowedOrigins = (process.env.AI_ALLOWED_ORIGINS || 'https://bahrom787.github.io')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean)
+
+const corsHeaders = request => {
+  const origin = request.headers.get('origin')
+  if (!origin || !allowedOrigins.includes(origin)) return {}
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  }
+}
+
+const reply = (request, body, status) => new Response(body, { status, headers: corsHeaders(request) })
+
+export function OPTIONS(request) {
+  return new Response(null, { status: 204, headers: corsHeaders(request) })
+}
+
 const isTextPart = part => (
   part && part.type === 'text' && typeof part.text === 'string' && part.text.length <= maxTextLength
 )
 
 export async function POST(request) {
   const contentLength = Number(request.headers.get('content-length') || 0)
-  if (contentLength > maxBodyBytes) return new Response('Request too large', { status: 413 })
+  if (contentLength > maxBodyBytes) return reply(request, 'Request too large', 413)
 
   let payload
-  try { payload = await request.json() } catch { return new Response('Invalid JSON', { status: 400 }) }
+  try { payload = await request.json() } catch { return reply(request, 'Invalid JSON', 400) }
   const messages = Array.isArray(payload?.messages) ? payload.messages.slice(-maxMessages) : []
   const language = supportedLanguages.has(payload?.language) ? payload.language : 'auto'
   const valid = messages.length > 0 && messages.length <= maxMessages && messages.every(message =>
@@ -31,11 +55,11 @@ export async function POST(request) {
     message.parts.length > 0 &&
     message.parts.every(isTextPart),
   )
-  if (!valid) return new Response('Invalid messages', { status: 400 })
+  if (!valid) return reply(request, 'Invalid messages', 400)
 
   if (!process.env.AI_GATEWAY_API_KEY) {
     console.error('[api/chat] AI_GATEWAY_API_KEY is not configured')
-    return new Response('AI unavailable', { status: 503 })
+    return reply(request, 'AI unavailable', 503)
   }
 
   try {
@@ -49,10 +73,11 @@ export async function POST(request) {
 
     return result.toUIMessageStreamResponse({
       originalMessages: messages,
+      headers: corsHeaders(request),
       onError: () => 'AI unavailable',
     })
   } catch (error) {
     console.error('[api/chat] generation failed', error)
-    return new Response('AI unavailable', { status: 503 })
+    return reply(request, 'AI unavailable', 503)
   }
 }

@@ -8,6 +8,7 @@ import BackToTop from './components/BackToTop/BackToTop'
 import AiAssistant from './components/AiAssistant/AiAssistant'
 import translations from './translations'
 import B2BSections from './components/Main/B2BSections'
+import { emptyQuote } from './lib/quote'
 
 const titleByLanguage = {
   ru: 'TEXTIME — оптовое производство одежды',
@@ -41,10 +42,24 @@ const getStoredLanguage = () => {
   return savedLanguage && translations[savedLanguage] ? savedLanguage : 'ru'
 }
 
+const quoteDraftKey = 'textime-quote-draft'
+
+const getStoredQuote = () => {
+  const empty = emptyQuote()
+  if (typeof window === 'undefined') return empty
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(quoteDraftKey) || 'null')
+    if (!saved || typeof saved !== 'object') return empty
+    return Object.fromEntries(Object.keys(empty).map(key => [key, typeof saved[key] === 'string' ? saved[key] : '']))
+  } catch {
+    return empty
+  }
+}
+
 const App = () => {
   const [theme, setTheme] = useState(getStoredTheme)
   const [language, setLanguage] = useState(getStoredLanguage)
-  const [quoteModel, setQuoteModel] = useState('')
+  const [quote, setQuote] = useState(getStoredQuote)
   const locale = useMemo(() => translations[language] ?? translations.ru, [language])
 
   useEffect(() => {
@@ -118,12 +133,21 @@ const App = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
   }
 
-  const requestQuote = model => {
-    setQuoteModel(model)
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(quoteDraftKey, JSON.stringify(quote))
+    } catch {
+      // Storage can be unavailable in private mode; the form still works.
+    }
+  }, [quote])
+
+  const requestQuote = ({ model = '', article = '', color = '' } = {}) => {
+    setQuote(prev => ({ ...prev, model, article, color }))
 
     requestAnimationFrame(() => {
       const quoteSection = document.getElementById('quote')
       quoteSection?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('quote-quantity')?.focus({ preventScroll: true })
     })
   }
 
@@ -139,10 +163,10 @@ const App = () => {
       <Desc locale={locale} />
       <Main locale={locale} />
       <Collection language={language} onQuoteRequest={requestQuote} />
-      <B2BSections locale={locale} selectedModel={quoteModel} onModelChange={setQuoteModel} />
-      <Footer locale={locale} />
+      <B2BSections locale={locale} language={language} quote={quote} onQuoteChange={setQuote} />
+      <Footer locale={locale} language={language} />
       <BackToTop />
-      <AiAssistant language={language} />
+      <AiAssistant language={language} locale={locale} />
     </div>
   )
 }

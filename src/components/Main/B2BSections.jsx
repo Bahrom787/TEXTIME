@@ -1,12 +1,7 @@
-const B2BSections = ({ locale, selectedModel = '', onModelChange = () => {} }) => {
-  const { b2b } = locale
-  const { fields, placeholders } = b2b.quote
+import QuoteForm from '../Quote/QuoteForm'
 
-  const submit = event => {
-    event.preventDefault()
-    const body = [...new FormData(event.currentTarget)].map(([key, value]) => `${key}: ${value}`).join('\n')
-    window.location.href = `mailto:bakhriddin.r@gmail.com?subject=${encodeURIComponent(b2b.quote.subject)}&body=${encodeURIComponent(body)}`
-  }
+const B2BSections = ({ locale, language = 'ru', quote, onQuoteChange = () => {} }) => {
+  const { b2b } = locale
 
   return <>
     <section className="b2b-section" id="materials">
@@ -55,19 +50,7 @@ const B2BSections = ({ locale, selectedModel = '', onModelChange = () => {} }) =
           <h2>{b2b.quote.title}</h2>
           <p>{b2b.quote.description}</p>
         </div>
-        <form className="quote-form" onSubmit={submit}>
-          <label>{fields.model}<input name="model" value={selectedModel} onChange={event => onModelChange(event.target.value)} required /></label>
-          <label>{fields.quantity}<input name="quantity" type="number" min="1" required /></label>
-          <label>{fields.sizes}<input name="sizes" placeholder={placeholders.sizes} /></label>
-          <label>{fields.color}<input name="color" /></label>
-          <label>{fields.material}<input name="material" placeholder={placeholders.material} /></label>
-          <label>{fields.branding}<select name="branding">{b2b.quote.brandingOptions.map(option => <option key={option}>{option}</option>)}</select></label>
-          <label>{fields.delivery}<input name="delivery" required /></label>
-          <label>{fields.client}<input name="client" required /></label>
-          <label className="quote-form__wide">{fields.contact}<input name="contact" required /></label>
-          <label className="quote-form__wide">{fields.comment}<textarea name="comment" rows="4" /></label>
-          <button className="button button--primary quote-form__wide" type="submit">{b2b.quote.submit}</button>
-        </form>
+        <QuoteForm locale={locale} language={language} quote={quote} onQuoteChange={onQuoteChange} />
       </div>
     </section>
   </>
