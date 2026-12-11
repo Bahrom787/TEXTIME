@@ -1,3 +1,4 @@
+import { getCatalogCopy } from '../../data/catalogTranslations'
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -106,7 +107,7 @@ const AiAssistant = ({ language }) => {
 
   return <div className={`ai-assistant ${isOpen ? 'is-open' : ''}`}>
     {isOpen && <section className="ai-assistant__panel" aria-label={dictionary.title}>
-      <div className="ai-assistant__header"><div><strong>{dictionary.title}</strong><span>{dictionary.online}</span></div><button type="button" onClick={() => setIsOpen(false)} aria-label="Close">×</button></div>
+      <div className="ai-assistant__header"><div><strong>{dictionary.title}</strong><span>{dictionary.online}</span></div><button type="button" onClick={() => setIsOpen(false)} aria-label={getCatalogCopy(language).close}>×</button></div>
       <div className="ai-assistant__messages" ref={messagesRef} aria-live="polite">
         {messages.map((message, index) => {
           const text = textFromMessage(message)
