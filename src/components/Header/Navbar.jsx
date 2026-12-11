@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { getSiteCopy } from '../../i18n/siteCopy'
 import { lockScroll, unlockScroll } from '../../lib/scrollLock'
 
@@ -134,11 +135,16 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
           <li><a href="#contact" onClick={closeMobileMenu}>{locale.nav.contact}</a></li>
         </ul>
       </div>
-      <div
-        className={`mobile-menu-overlay ${isMobileMenuOpen ? 'is-open' : ''}`}
-        onClick={closeMobileMenu}
-        aria-hidden="true"
-      />
+      {/* The nav has a backdrop filter, which would trap a fixed overlay inside the
+          nav bar, so the dimming layer is rendered straight into <body>. */}
+      {createPortal(
+        <div
+          className={`mobile-menu-overlay ${isMobileMenuOpen ? 'is-open' : ''}`}
+          onClick={closeMobileMenu}
+          aria-hidden="true"
+        />,
+        document.body,
+      )}
     </nav>
   )
 }

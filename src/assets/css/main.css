@@ -3125,6 +3125,7 @@ select:focus-visible {
 
 /* Mobile menu: fades and slides out, and is hidden from Tab when closed. */
 .mobile-menu {
+  background: #05050b;
   visibility: hidden;
   will-change: auto;
   transition: transform .3s ease, visibility 0s linear .3s;
@@ -3148,6 +3149,10 @@ select:focus-visible {
   visibility: visible;
   pointer-events: auto;
   transition: opacity .3s ease, visibility 0s linear 0s;
+}
+
+[data-theme="light"] .mobile-menu {
+  background: #ffffff;
 }
 
 [data-theme="light"] .eyebrow {
