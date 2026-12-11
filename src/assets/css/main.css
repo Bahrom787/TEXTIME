@@ -1972,8 +1972,13 @@ footer {
 }
 
 /* ===== ACCESSIBILITY ===== */
+html.no-scroll,
 body.no-scroll {
   overflow: hidden;
+}
+
+html.no-scroll {
+  scrollbar-gutter: stable;
 }
 
 a:focus-visible,
@@ -3029,6 +3034,7 @@ select:focus-visible {
   animation: none;
   will-change: auto;
   transform: none;
+  z-index: auto;
 }
 
 .modal-frame > .modal-close,
@@ -3036,7 +3042,7 @@ select:focus-visible {
   position: absolute;
   top: 20px;
   right: 24px;
-  z-index: 2;
+  z-index: 5;
 }
 
 .modal-overlay {

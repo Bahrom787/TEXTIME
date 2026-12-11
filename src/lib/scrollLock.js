@@ -1,13 +1,19 @@
-// Several layers (catalog, product card, mobile menu) can lock page scroll at once.
-// Count the locks so closing the top layer never unlocks the page under another open layer.
+// Counts open overlays (catalog, product card, mobile menu) so closing one
+// does not unlock the page while another is still open. The page scrolls on
+// <html> (it has overflow-x set), so the lock goes on both <html> and <body>.
 let locks = 0
+
+const setLocked = locked => {
+  document.documentElement.classList.toggle('no-scroll', locked)
+  document.body.classList.toggle('no-scroll', locked)
+}
 
 export function lockScroll() {
   locks += 1
-  document.body.classList.add('no-scroll')
+  setLocked(true)
 }
 
 export function unlockScroll() {
   locks = Math.max(0, locks - 1)
-  if (locks === 0) document.body.classList.remove('no-scroll')
+  if (locks === 0) setLocked(false)
 }
