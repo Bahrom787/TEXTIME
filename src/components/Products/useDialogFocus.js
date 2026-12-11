@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { lockScroll, unlockScroll } from '../../lib/scrollLock'
 
 // Open dialogs, the last one is on top. Only the top dialog reacts to Escape and Tab,
 // so closing a product card opened over the full catalog leaves the catalog open.
@@ -16,8 +17,9 @@ export default function useDialogFocus(isOpen, onClose) {
     const opener = document.activeElement
     const token = {}
     openDialogs.push(token)
+    lockScroll()
     const dialog = dialogRef.current
-    dialog?.focus()
+    dialog?.focus({ preventScroll: true })
 
     const onKeyDown = event => {
       if (openDialogs[openDialogs.length - 1] !== token || !dialog) return
@@ -39,6 +41,7 @@ export default function useDialogFocus(isOpen, onClose) {
       document.removeEventListener('keydown', onKeyDown)
       const index = openDialogs.indexOf(token)
       if (index >= 0) openDialogs.splice(index, 1)
+      unlockScroll()
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
     }
   }, [isOpen])

@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import ProductSpecs from './ProductSpecs'
 import { getColorName } from './productQuote'
 import { getCatalogCopy, translateProductName, translateType } from '../../data/catalogTranslations'
 import { getSiteCopy } from '../../i18n/siteCopy'
 import useDialogFocus from './useDialogFocus'
+import useModalPresence from './useModalPresence'
 
 const ProductModal = ({
   product,
@@ -23,19 +25,7 @@ const ProductModal = ({
   const displayName = product ? translateProductName(product, language) : ''
   const selectedColor = product ? getColorName(product, selectedVariantIndex, language) : ''
   const dialogRef = useDialogFocus(isOpen, onClose)
-
-  useEffect(() => {
-    if (!isOpen) return
-
-    document.body.classList.add('no-scroll')
-
-    return () => {
-      const hasAnyOverlay = document.querySelector('.modal-overlay, .product-modal-overlay')
-      if (!hasAnyOverlay) {
-        document.body.classList.remove('no-scroll')
-      }
-    }
-  }, [isOpen])
+  const { isRendered, isClosing } = useModalPresence(isOpen)
 
   const goToVariant = direction => {
     if (!hasVariants) return
@@ -54,21 +44,22 @@ const ProductModal = ({
     return () => document.removeEventListener('keydown', onKeyDown)
   })
 
-  if (!isOpen || !product) return null
+  if (!isRendered || !product) return null
 
-  return (
-    <div className="product-modal-overlay" onClick={onClose}>
-      <div className="product-modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`product-title-${product.id}`} tabIndex="-1" onClick={event => event.stopPropagation()}>
-        <button type="button" className="modal-close-btn" onClick={onClose} aria-label={catalogCopy.close}>×</button>
+  return createPortal(
+    <div className={`product-modal-overlay ${isClosing ? 'is-closing' : ''}`} onClick={onClose} aria-hidden={isClosing || undefined} inert={isClosing}>
+      <div className="product-modal-frame" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`product-title-${product.id}`} tabIndex="-1" onClick={event => event.stopPropagation()}>
+        <button type="button" className="modal-close-btn" onClick={onClose} aria-label={catalogCopy.close} />
+        <div className="product-modal-content">
 
         <div className="product-modal-body">
           <div className="product-modal-image">
             {hasVariants && (
-              <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={copy.prevColor}>‹</button>
+              <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={copy.prevColor} />
             )}
             <img src={displayImage} alt={displayName} decoding="async" />
             {hasVariants && (
-              <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={copy.nextColor}>›</button>
+              <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={copy.nextColor} />
             )}
           </div>
 
@@ -110,8 +101,10 @@ const ProductModal = ({
             </button>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

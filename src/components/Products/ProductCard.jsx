@@ -21,12 +21,15 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
   useEffect(() => {
     if (!hasVariants || selectedType === 'all') return
 
-    const matchingVariantIndex = product.variants.findIndex(variant => variant.type === selectedType)
+    const selectedLabel = translateType(selectedType, language)
+    const matchingVariantIndex = product.variants.findIndex(
+      variant => variant.type === selectedType || translateType(variant.type, language) === selectedLabel,
+    )
 
     if (matchingVariantIndex >= 0) {
       setSelectedVariantIndex(matchingVariantIndex)
     }
-  }, [hasVariants, product.variants, selectedType])
+  }, [hasVariants, product.variants, selectedType, language])
 
   const requestQuote = () => {
     setIsModalOpen(false)

@@ -22,6 +22,12 @@ const siteCopy = {
         contact: 'Укажите телефон, email или Telegram',
       },
     },
+    ui: {
+      openMenu: 'Открыть меню',
+      closeMenu: 'Закрыть меню',
+      backToTop: 'Наверх',
+      chooseLanguage: 'Выбрать язык',
+    },
     catalog: {
       article: 'Артикул:',
       composition: 'Состав:',
@@ -61,6 +67,12 @@ const siteCopy = {
         quantity: 'Enter a whole number greater than zero',
         contact: 'Enter a phone, email or Telegram',
       },
+    },
+    ui: {
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      backToTop: 'Back to top',
+      chooseLanguage: 'Choose language',
     },
     catalog: {
       article: 'Article:',
@@ -102,6 +114,12 @@ const siteCopy = {
         contact: 'Telefon, email yoki Telegram kiriting',
       },
     },
+    ui: {
+      openMenu: 'Menyuni ochish',
+      closeMenu: 'Menyuni yopish',
+      backToTop: 'Yuqoriga',
+      chooseLanguage: 'Tilni tanlash',
+    },
     catalog: {
       article: 'Artikul:',
       composition: 'Tarkibi:',
@@ -142,6 +160,12 @@ const siteCopy = {
         contact: '请填写电话、邮箱或 Telegram',
       },
     },
+    ui: {
+      openMenu: '打开菜单',
+      closeMenu: '关闭菜单',
+      backToTop: '返回顶部',
+      chooseLanguage: '选择语言',
+    },
     catalog: {
       article: '货号：',
       composition: '成分：',
@@ -181,6 +205,12 @@ const siteCopy = {
         quantity: 'Sıfırdan büyük bir tam sayı girin',
         contact: 'Telefon, e-posta veya Telegram girin',
       },
+    },
+    ui: {
+      openMenu: 'Menüyü aç',
+      closeMenu: 'Menüyü kapat',
+      backToTop: 'Yukarı',
+      chooseLanguage: 'Dil seçin',
     },
     catalog: {
       article: 'Ürün kodu:',

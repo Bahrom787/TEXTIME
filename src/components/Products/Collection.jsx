@@ -1,25 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import ProductCard from './ProductCard'
 import Products from './Products'
 import { getCatalogProducts } from '../../data/productGroups'
 import { getCatalogCopy } from '../../data/catalogTranslations'
 import useDialogFocus from './useDialogFocus'
+import useModalPresence from './useModalPresence'
 
 const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
   const [showFullCatalog, setShowFullCatalog] = useState(false)
   const collectionProducts = getCatalogProducts().slice(0, 6)
   const catalogCopy = getCatalogCopy(language)
   const dialogRef = useDialogFocus(showFullCatalog, () => setShowFullCatalog(false))
+  const { isRendered, isClosing } = useModalPresence(showFullCatalog)
 
   const requestQuote = selection => {
     setShowFullCatalog(false)
     onQuoteRequest(selection)
   }
-
-  useEffect(() => {
-    document.body.classList.toggle('no-scroll', showFullCatalog)
-    return () => document.body.classList.remove('no-scroll')
-  }, [showFullCatalog])
 
   return (
     <>
@@ -63,20 +61,21 @@ const Collection = ({ language = 'ru', onQuoteRequest = () => {} }) => {
         </div>
       </section>
 
-      {showFullCatalog && (
-        <div className="modal-overlay" onClick={() => setShowFullCatalog(false)}>
-          <div className="modal-content" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="catalog-title" tabIndex="-1" onClick={event => event.stopPropagation()}>
+      {isRendered && createPortal(
+        <div className={`modal-overlay ${isClosing ? 'is-closing' : ''}`} onClick={() => setShowFullCatalog(false)} aria-hidden={isClosing || undefined} inert={isClosing}>
+          <div className="modal-frame" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="catalog-title" tabIndex="-1" onClick={event => event.stopPropagation()}>
             <button
               type="button"
               className="modal-close"
               onClick={() => setShowFullCatalog(false)}
               aria-label={catalogCopy.close}
-            >
-              ×
-            </button>
-            <Products language={language} onQuoteRequest={requestQuote} />
+            />
+            <div className="modal-content">
+              <Products language={language} onQuoteRequest={requestQuote} />
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )

@@ -3001,3 +3001,159 @@ select:focus-visible {
 .ai-assistant__fallback { display: grid; gap: 8px; }
 .ai-assistant__links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .ai-assistant__links a { color: inherit; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+
+/* ===== MODAL FRAMES, CLOSE BUTTONS & MOTION =====
+   The frame never scrolls, so the close button stays in place while the
+   content scrolls. Animations live on the frame only: a transform on a
+   scrolling box would trap fixed-position children inside it. */
+.modal-frame,
+.product-modal-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  animation: modalIn .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.modal-frame {
+  max-width: 1400px;
+}
+
+.product-modal-frame {
+  max-width: 900px;
+}
+
+.modal-frame > .modal-content,
+.product-modal-frame > .product-modal-content {
+  width: 100%;
+  max-width: none;
+  animation: none;
+  will-change: auto;
+  transform: none;
+}
+
+.modal-frame > .modal-close,
+.product-modal-frame > .modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 2;
+}
+
+.modal-overlay {
+  z-index: 1000;
+}
+
+.product-modal-overlay {
+  z-index: 3000;
+}
+
+.modal-overlay,
+.product-modal-overlay {
+  animation: fadeIn .22s ease both;
+}
+
+.modal-overlay.is-closing,
+.product-modal-overlay.is-closing {
+  animation: fadeOut .22s ease both;
+  pointer-events: none;
+}
+
+.is-closing > .modal-frame,
+.is-closing > .product-modal-frame {
+  animation: modalOut .22s ease both;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes modalOut {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(16px) scale(.985); }
+}
+
+@media (max-width: 1180px) {
+  .modal-frame {
+    max-width: calc(100vw - 40px);
+  }
+}
+
+@media (max-width: 700px) {
+  .modal-frame,
+  .product-modal-frame {
+    max-width: none;
+  }
+
+  .modal-frame > .modal-close,
+  .product-modal-frame > .modal-close-btn {
+    top: 14px;
+    right: 14px;
+  }
+
+  .modal-frame,
+  .product-modal-frame {
+    animation-name: modalInMobile;
+  }
+
+  .is-closing > .modal-frame,
+  .is-closing > .product-modal-frame {
+    animation-name: modalOutMobile;
+  }
+}
+
+@keyframes modalInMobile {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes modalOutMobile {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(32px); }
+}
+
+/* Mobile menu: fades and slides out, and is hidden from Tab when closed. */
+.mobile-menu {
+  visibility: hidden;
+  will-change: auto;
+  transition: transform .3s ease, visibility 0s linear .3s;
+}
+
+.mobile-menu.is-open {
+  visibility: visible;
+  transition: transform .3s ease, visibility 0s linear 0s;
+}
+
+.mobile-menu-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  animation: none;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+
+.mobile-menu-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .3s ease, visibility 0s linear 0s;
+}
+
+[data-theme="light"] .eyebrow {
+  color: #8a5a15;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-frame,
+  .product-modal-frame,
+  .modal-overlay,
+  .product-modal-overlay {
+    animation: none !important;
+  }
+}

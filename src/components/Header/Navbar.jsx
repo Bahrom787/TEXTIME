@@ -1,8 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { getSiteCopy } from '../../i18n/siteCopy'
+import { lockScroll, unlockScroll } from '../../lib/scrollLock'
 
 const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) => {
   const [isLangOpen, setIsLangOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const langButtonRef = useRef(null)
+  const burgerRef = useRef(null)
+  const uiCopy = getSiteCopy(language).ui
 
   const languages = [
     { code: 'ru', label: 'RU', name: 'Русский' },
@@ -15,18 +20,41 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
   const currentLang = languages.find(lang => lang.code === language)
 
   useEffect(() => {
-    document.body.classList.toggle('no-scroll', isMobileMenuOpen)
-    return () => document.body.classList.remove('no-scroll')
+    if (!isMobileMenuOpen) return
+    lockScroll()
+    const onKeyDown = event => {
+      if (event.key !== 'Escape') return
+      setIsMobileMenuOpen(false)
+      burgerRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      unlockScroll()
+    }
   }, [isMobileMenuOpen])
 
   useEffect(() => {
     if (!isMobileMenuOpen) return
+    const desktop = window.matchMedia?.('(min-width: 961px)')
+    if (!desktop) return
+    const onChange = event => {
+      if (event.matches) setIsMobileMenuOpen(false)
+    }
+    desktop.addEventListener?.('change', onChange)
+    return () => desktop.removeEventListener?.('change', onChange)
+  }, [isMobileMenuOpen])
+
+  useEffect(() => {
+    if (!isLangOpen) return
     const onKeyDown = event => {
-      if (event.key === 'Escape') setIsMobileMenuOpen(false)
+      if (event.key !== 'Escape') return
+      setIsLangOpen(false)
+      langButtonRef.current?.focus()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [isMobileMenuOpen])
+  }, [isLangOpen])
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
 
@@ -40,13 +68,16 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
           <li><a href="#contact">{locale.nav.contact}</a></li>
         </ul>
         <div className="nav__tools">
-          <button className="theme-button" onClick={onToggleTheme}>
+          <button type="button" className="theme-button" onClick={onToggleTheme}>
             <span className="theme-icon">{theme === 'dark' ? '☀️' : '🌙'}</span>
             {theme === 'dark' ? locale.nav.light : locale.nav.dark}
           </button>
           <div className="lang-dropdown">
             <button
+              ref={langButtonRef}
+              type="button"
               className="lang-button"
+              aria-label={`${uiCopy.chooseLanguage}: ${currentLang.name}`}
               onClick={() => setIsLangOpen(!isLangOpen)}
               aria-expanded={isLangOpen}
               aria-haspopup="listbox"
@@ -59,6 +90,7 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
                 {languages.map((lang) => (
                   <li key={lang.code} role="option" aria-selected={lang.code === language}>
                     <button
+                      type="button"
                       className={`lang-option ${lang.code === language ? 'active' : ''}`}
                       onClick={() => {
                         onLanguageChange(lang.code)
@@ -74,12 +106,13 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
             )}
           </div>
           <button
+            ref={burgerRef}
             type="button"
             className={`nav__burger ${isMobileMenuOpen ? 'is-open' : ''}`}
             onClick={() => setIsMobileMenuOpen(open => !open)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label="Menu"
+            aria-label={isMobileMenuOpen ? uiCopy.closeMenu : uiCopy.openMenu}
           >
             <span></span>
             <span></span>
@@ -89,14 +122,23 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
       </div>
       {isLangOpen && <div className="lang-overlay" onClick={() => setIsLangOpen(false)} />}
 
-      <div id="mobile-menu" className={`mobile-menu ${isMobileMenuOpen ? 'is-open' : ''}`}>
+      <div
+        id="mobile-menu"
+        className={`mobile-menu ${isMobileMenuOpen ? 'is-open' : ''}`}
+        aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
+      >
         <ul className="mobile-menu__list">
           <li><a href="#about" onClick={closeMobileMenu}>{locale.nav.about}</a></li>
           <li><a href="#collection" onClick={closeMobileMenu}>{locale.nav.collection}</a></li>
           <li><a href="#contact" onClick={closeMobileMenu}>{locale.nav.contact}</a></li>
         </ul>
       </div>
-      {isMobileMenuOpen && <div className="mobile-menu-overlay" onClick={closeMobileMenu} />}
+      <div
+        className={`mobile-menu-overlay ${isMobileMenuOpen ? 'is-open' : ''}`}
+        onClick={closeMobileMenu}
+        aria-hidden="true"
+      />
     </nav>
   )
 }

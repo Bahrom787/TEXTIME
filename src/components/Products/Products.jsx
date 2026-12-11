@@ -24,13 +24,23 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
       ).filter(Boolean),
     [groupedProducts],
   )
-  const types = useMemo(
-    () =>
-      Array.from(
-        new Set(groupedProducts.flatMap(product => product.typeOptions || [product.type])),
-      ).filter(Boolean),
-    [groupedProducts],
-  )
+  // Several source types can share one translated name (e.g. «Легинсы» and «Лосины»
+  // are both "Leggings" in English), so the select lists each name once.
+  const types = useMemo(() => {
+    const seen = new Set()
+    return Array.from(
+      new Set(groupedProducts.flatMap(product => product.typeOptions || [product.type])),
+    )
+      .filter(Boolean)
+      .filter(type => {
+        const label = translateType(type, language)
+        if (seen.has(label)) return false
+        seen.add(label)
+        return true
+      })
+  }, [groupedProducts, language])
+  const selectedTypeLabel = selectedType === 'all' ? null : translateType(selectedType, language)
+  const selectedTypeValue = types.find(type => translateType(type, language) === selectedTypeLabel) ?? 'all'
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase()
@@ -42,7 +52,7 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
       const translatedTypes = productTypes.map(type => translateType(type, language).toLowerCase())
       const article = (product.article || '').toLowerCase()
       const genderMatch = selectedGender === 'all' || productGenders.includes(selectedGender)
-      const typeMatch = selectedType === 'all' || productTypes.includes(selectedType)
+      const typeMatch = !selectedTypeLabel || productTypes.some(type => translateType(type, language) === selectedTypeLabel)
       const searchMatch =
         !normalizedSearch ||
         translatedName.includes(normalizedSearch) ||
@@ -51,7 +61,7 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
 
       return genderMatch && typeMatch && searchMatch
     })
-  }, [groupedProducts, language, selectedGender, selectedType, searchTerm])
+  }, [groupedProducts, language, selectedGender, selectedTypeLabel, searchTerm])
 
   return (
     <section className="products-section">
@@ -79,7 +89,7 @@ const Products = ({ language = 'ru', onQuoteRequest = () => {} }) => {
             <label htmlFor="catalog-type">{catalogCopy.productType}</label>
             <select
               id="catalog-type"
-              value={selectedType}
+              value={selectedTypeValue}
               onChange={event => setSelectedType(event.target.value)}
             >
               <option value="all">{catalogCopy.allTypes}</option>

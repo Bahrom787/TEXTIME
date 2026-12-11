@@ -165,7 +165,7 @@ const App = () => {
       <Collection language={language} onQuoteRequest={requestQuote} />
       <B2BSections locale={locale} language={language} quote={quote} onQuoteChange={setQuote} />
       <Footer locale={locale} language={language} />
-      <BackToTop />
+      <BackToTop language={language} />
       <AiAssistant language={language} locale={locale} />
     </div>
   )
