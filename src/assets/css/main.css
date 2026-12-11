@@ -3223,3 +3223,70 @@ select:focus-visible {
 [data-theme="light"] .product-card__actions .price-button:hover {
   box-shadow: none;
 }
+
+/* =========================================================
+   PRODUCT CARD ROWS: same lines on one level across a grid row
+   Each card spans 8 shared rows: image, title, category, swatches,
+   colour, sizes, specs, actions. Empty slots keep the rows in step.
+   ========================================================= */
+.product-card__slot {
+  display: none;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .collection-grid,
+  .products-grid {
+    --card-row-gap: 30px;
+    row-gap: 0;
+  }
+
+  .collection-grid {
+    margin-bottom: 20px;
+  }
+
+  .collection-grid > .product-card,
+  .products-grid > .product-card {
+    display: grid;
+    grid-row: span 8;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    height: auto;
+    margin-bottom: var(--card-row-gap);
+  }
+
+  .product-card > .product-image {
+    grid-row: 1;
+  }
+
+  .product-card > .product-info {
+    display: grid;
+    grid-row: 2 / span 7;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .product-card .product-info > * {
+    margin-top: 12px;
+  }
+
+  .product-card .product-info > h3,
+  .product-card .product-info > .product-card__slot {
+    margin-top: 0;
+  }
+
+  .product-card .product-info > .product-card__slot {
+    display: block;
+  }
+
+  .product-card .product-info > .product-card__actions {
+    align-self: end;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .collection-grid,
+  .products-grid {
+    --card-row-gap: 22px;
+  }
+}

@@ -68,17 +68,22 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
               })}
             </div>
           )}
+          {!hasVariants && <div className="product-card__slot" aria-hidden="true" />}
 
-          {selectedColor && (
+          {selectedColor ? (
             <p className="colors">
               <strong>{catalogCopy.color}</strong> {selectedColor}
             </p>
+          ) : (
+            <div className="product-card__slot" aria-hidden="true" />
           )}
 
-          {product.sizes && product.sizes.length > 0 && (
+          {product.sizes && product.sizes.length > 0 ? (
             <p className="sizes">
               <strong>{catalogCopy.sizes}</strong> {product.sizes.join(', ')}
             </p>
+          ) : (
+            <div className="product-card__slot" aria-hidden="true" />
           )}
 
           <ProductSpecs product={product} language={language} />
