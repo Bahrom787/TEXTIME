@@ -83,12 +83,14 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
 
           <ProductSpecs product={product} language={language} />
 
-          <button type="button" className="button button--primary product-quote-button" onClick={requestQuote}>
-            {copy.requestQuote}
-          </button>
-          <button type="button" className="price-button" onClick={() => setIsModalOpen(true)}>
-            {catalogCopy.details}
-          </button>
+          <div className="product-card__actions">
+            <button type="button" className="button button--primary product-quote-button" onClick={requestQuote}>
+              {copy.requestQuote}
+            </button>
+            <button type="button" className="price-button" onClick={() => setIsModalOpen(true)}>
+              {catalogCopy.details}
+            </button>
+          </div>
         </div>
       </div>
 

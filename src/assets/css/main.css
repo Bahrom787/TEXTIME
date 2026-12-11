@@ -3168,3 +3168,58 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   PRODUCT CARD ACTIONS: same position and size in every card
+   ========================================================= */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card .product-image {
+  flex: 0 0 auto;
+}
+
+.product-card .product-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card .product-info > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.product-card .product-info > .product-card__actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.product-card__actions .product-quote-button,
+.product-card__actions .price-button {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.product-card__actions .product-quote-button,
+.product-card__actions .price-button,
+[data-theme="light"] .product-card__actions .price-button,
+.product-card__actions .product-quote-button:hover,
+.product-card__actions .price-button:hover,
+[data-theme="light"] .product-card__actions .price-button:hover {
+  box-shadow: none;
+}
