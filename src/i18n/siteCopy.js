@@ -29,6 +29,8 @@ const siteCopy = {
       moq: 'Минимальная партия:',
       moqPending: 'Уточняется при расчёте',
       requestQuote: 'Запросить расчёт',
+      prevColor: 'Предыдущий цвет',
+      nextColor: 'Следующий цвет',
       searchPlaceholder: 'Название, тип или артикул',
     },
     assistant: {
@@ -67,6 +69,8 @@ const siteCopy = {
       moq: 'Minimum batch:',
       moqPending: 'Confirmed in the estimate',
       requestQuote: 'Request a quote',
+      prevColor: 'Previous color',
+      nextColor: 'Next color',
       searchPlaceholder: 'Name, type or article',
     },
     assistant: {
@@ -105,6 +109,8 @@ const siteCopy = {
       moq: 'Minimal partiya:',
       moqPending: 'Hisob-kitobda aniqlanadi',
       requestQuote: 'Hisob-kitob so‘rash',
+      prevColor: 'Oldingi rang',
+      nextColor: 'Keyingi rang',
       searchPlaceholder: 'Nomi, turi yoki artikul',
     },
     assistant: {
@@ -143,6 +149,8 @@ const siteCopy = {
       moq: '起订量：',
       moqPending: '报价时确认',
       requestQuote: '申请报价',
+      prevColor: '上一个颜色',
+      nextColor: '下一个颜色',
       searchPlaceholder: '名称、类型或货号',
     },
     assistant: {
@@ -181,6 +189,8 @@ const siteCopy = {
       moq: 'Minimum parti:',
       moqPending: 'Teklifte netleşir',
       requestQuote: 'Teklif iste',
+      prevColor: 'Önceki renk',
+      nextColor: 'Sonraki renk',
       searchPlaceholder: 'Ad, tür veya ürün kodu',
     },
     assistant: {

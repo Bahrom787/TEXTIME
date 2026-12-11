@@ -64,11 +64,11 @@ const ProductModal = ({
         <div className="product-modal-body">
           <div className="product-modal-image">
             {hasVariants && (
-              <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={catalogCopy.color}>‹</button>
+              <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={copy.prevColor}>‹</button>
             )}
             <img src={displayImage} alt={displayName} decoding="async" />
             {hasVariants && (
-              <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={catalogCopy.color}>›</button>
+              <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={copy.nextColor}>›</button>
             )}
           </div>
 

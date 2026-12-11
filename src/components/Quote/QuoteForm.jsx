@@ -73,7 +73,9 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
     <label htmlFor="quote-delivery">{copy.delivery}<input {...fieldProps('delivery')} autoComplete="address-level2" /></label>
     <label className="quote-form__wide" htmlFor="quote-client">{fields.client}<input {...fieldProps('client')} autoComplete="organization" /></label>
     <label className="quote-form__wide" htmlFor="quote-comment">{fields.comment}<textarea {...fieldProps('comment')} rows="4" /></label>
-    <input className="quote-form__honey" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" value={honey} onChange={event => setHoney(event.target.value)} />
+    <div className="quote-form__honey" aria-hidden="true" hidden>
+      <input type="text" name="_honey" tabIndex="-1" autoComplete="off" value={honey} onChange={event => setHoney(event.target.value)} />
+    </div>
     {status === 'error' && <div className="quote-form__wide quote-form__alert" role="alert">
       <p>{copy.error}</p>
       <a className="quote-form__telegram" href={contacts.telegram} target="_blank" rel="noopener noreferrer">{copy.telegram}</a>

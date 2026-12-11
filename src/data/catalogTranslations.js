@@ -129,6 +129,7 @@ const typeTranslations = {
   'Платье': { en: 'Dress', uz: 'Ko‘ylak', zh: '连衣裙', tr: 'Elbise' },
   'Трусы': { en: 'Underwear', uz: 'Ichki kiyim', zh: '内衣', tr: 'İç giyim' },
   'Велосипедки': { en: 'Biker shorts', uz: 'Veloshortilar', zh: '骑行短裤', tr: 'Bisiklet şortu' },
+  'Легинсы': { en: 'Leggings', uz: 'Legginslar', zh: '打底裤', tr: 'Taytlar' },
   'Лосины': { en: 'Leggings', uz: 'Legginslar', zh: '打底裤', tr: 'Taytlar' },
   'Майка': { en: 'Tank top', uz: 'Mayka', zh: '背心', tr: 'Atlet' },
   'Майки': { en: 'Tank tops', uz: 'Maykalar', zh: '背心', tr: 'Atletler' },
