@@ -1070,3 +1070,19 @@
     padding: 26px 18px;
   }
 }
+
+/* Телефоны: поля 16px, чтобы iPhone не увеличивал страницу при вводе */
+@media (max-width: 820px) {
+  .quote-form input,
+  .quote-form select,
+  .quote-form textarea,
+  .ai-assistant__form input,
+  .ai-assistant__form textarea {
+    font-size: 16px;
+  }
+}
+
+/* Кнопки «Наверх» и ИИ-помощника не закрывают подпись внизу страницы */
+@media (max-width: 860px) {
+  .footer__copy { padding-bottom: 72px; }
+}
