@@ -69,9 +69,14 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
           <li><a href="#contact">{locale.nav.contact}</a></li>
         </ul>
         <div className="nav__tools">
-          <button type="button" className="theme-button" onClick={onToggleTheme}>
-            <span className="theme-icon">{theme === 'dark' ? '☀️' : '🌙'}</span>
-            {theme === 'dark' ? locale.nav.light : locale.nav.dark}
+          <button
+            type="button"
+            className="theme-button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? locale.nav.light : locale.nav.dark}
+          >
+            <span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
+            <span className="theme-label">{theme === 'dark' ? locale.nav.light : locale.nav.dark}</span>
           </button>
           <div className="lang-dropdown">
             <button
@@ -84,7 +89,7 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
               aria-haspopup="listbox"
             >
               <span className="lang-label">{currentLang.label}</span>
-              <span className="lang-arrow">{isLangOpen ? '▲' : '▼'}</span>
+              <span className="lang-arrow" aria-hidden="true">{isLangOpen ? '▲' : '▼'}</span>
             </button>
             {isLangOpen && (
               <ul className="lang-menu" role="listbox">

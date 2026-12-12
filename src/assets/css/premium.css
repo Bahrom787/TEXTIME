@@ -1266,3 +1266,34 @@ main:focus { outline: none; }
 [data-theme="light"] .filter-group input:focus-visible {
   outline-color: #8a5a15;
 }
+
+/* ---------- Header round buttons: content exactly centred ----------
+   On narrow screens the theme label was hidden with font-size: 0, but it still took
+   part in the flex gap and pushed the icon left; the language button kept
+   space-between after its arrow was hidden, so "RU" sat on the left edge. */
+.theme-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.2em;
+  height: 1.2em;
+  line-height: 1;
+}
+
+.lang-button {
+  justify-content: center;
+}
+
+/* Letter spacing adds space after the last letter; balance it so the code is centred. */
+.lang-label {
+  line-height: 1;
+  margin-right: -0.05em;
+}
+
+@media (max-width: 700px) {
+  .theme-button { gap: 0; }
+  .theme-label { display: none; }
+}
+
+@media (max-width: 560px) {
+  .lang-button { gap: 0; }
+}
