@@ -7,10 +7,10 @@
  * - Запросы на другие сайты (почта заявок, ИИ-помощник) и любые POST
  *   не трогаем: они всегда идут в сеть.
  *
- * mxk8xes7 заменяется при сборке, поэтому каждая публикация получает
+ * mxka9fys заменяется при сборке, поэтому каждая публикация получает
  * свои кэши, а старые удаляются при активации.
  */
-const BUILD_ID = 'mxk8xes7'
+const BUILD_ID = 'mxka9fys'
 const PREFIX = 'textime-'
 const SHELL_CACHE = `${PREFIX}shell-${BUILD_ID}`
 const ASSET_CACHE = `${PREFIX}assets-${BUILD_ID}`
