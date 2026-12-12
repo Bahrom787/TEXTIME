@@ -72,7 +72,7 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
     <label htmlFor="quote-article">{copy.article}<input {...fieldProps('article')} autoComplete="off" /></label>
     <label htmlFor="quote-quantity">{copy.quantity} *<input {...fieldProps('quantity')} type="number" inputMode="numeric" min="1" step="1" required />{errorText('quantity')}</label>
     <label htmlFor="quote-color">{fields.color}<input {...fieldProps('color')} /></label>
-    <label className="quote-form__wide" htmlFor="quote-contact">{copy.contact} *<input {...fieldProps('contact')} placeholder={copy.contactPlaceholder} autoComplete="tel email" required />{errorText('contact')}</label>
+    <label className="quote-form__wide" htmlFor="quote-contact">{copy.contact} *<input {...fieldProps('contact')} placeholder={copy.contactPlaceholder} autoComplete="tel" required />{errorText('contact')}</label>
     <label htmlFor="quote-sizes">{fields.sizes}<input {...fieldProps('sizes')} placeholder={placeholders.sizes} /></label>
     <label htmlFor="quote-material">{fields.material}<input {...fieldProps('material')} placeholder={placeholders.material} /></label>
     <label htmlFor="quote-branding">{fields.branding}<select {...fieldProps('branding')}><option value="">—</option>{b2b.quote.brandingOptions.map(option => <option key={option}>{option}</option>)}</select></label>

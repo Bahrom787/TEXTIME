@@ -641,7 +641,7 @@ footer {
 .footer__copy {
   margin-top: 40px;
   text-align: center;
-  color: rgba(246, 243, 239, 0.55);
+  color: rgba(246, 243, 239, 0.72);
   font-size: 0.95rem;
 }
 
@@ -1462,7 +1462,7 @@ footer {
 }
 
 [data-theme="light"] .footer__copy {
-  color: rgba(26, 26, 26, 0.5);
+  color: rgba(26, 26, 26, 0.7);
 }
 
 [data-theme="light"] .collection-section {
@@ -1512,7 +1512,7 @@ footer {
 }
 
 [data-theme="light"] .filter-group label {
-  color: #f5c17a;
+  color: #8a5a15;
 }
 
 [data-theme="light"] .filter-group select,
@@ -1563,7 +1563,7 @@ footer {
 }
 
 [data-theme="light"] .no-products {
-  color: rgba(26, 26, 26, 0.6);
+  color: rgba(26, 26, 26, 0.72);
 }
 
 [data-theme="light"] .price-button {
@@ -1984,7 +1984,9 @@ html.no-scroll {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
   outline: 2px solid #f5c17a;
   outline-offset: 2px;
 }

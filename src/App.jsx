@@ -12,6 +12,7 @@ import B2BSections from './components/Main/B2BSections'
 import { emptyQuote } from './lib/quote'
 import ScrollProgress from './components/ui/ScrollProgress'
 import usePointerEffects from './components/ui/usePointerEffects'
+import { getSiteCopy } from './i18n/siteCopy'
 
 const titleByLanguage = {
   ru: 'TEXTIME — оптовое производство одежды',
@@ -158,6 +159,7 @@ const App = () => {
 
   return (
     <div className={`app theme-${theme}`}>
+      <a className="skip-link" href="#main">{getSiteCopy(language).skipToContent}</a>
       <ScrollProgress />
       <Navbar
         locale={locale}
@@ -166,10 +168,12 @@ const App = () => {
         language={language}
         onLanguageChange={setLanguage}
       />
-      <Desc locale={locale} />
-      <Main locale={locale} />
-      <Collection language={language} onQuoteRequest={requestQuote} />
-      <B2BSections locale={locale} language={language} quote={quote} onQuoteChange={setQuote} />
+      <main id="main" tabIndex="-1">
+        <Desc locale={locale} />
+        <Main locale={locale} />
+        <Collection language={language} onQuoteRequest={requestQuote} />
+        <B2BSections locale={locale} language={language} quote={quote} onQuoteChange={setQuote} />
+      </main>
       <Footer locale={locale} language={language} />
       <BackToTop language={language} />
       <AiAssistant language={language} locale={locale} />

@@ -43,3 +43,17 @@ describe('contacts', () => {
     expect(screen.getByRole('link', { name: '+998 97 750 00 55' })).toHaveAttribute('href', 'tel:+998977500055')
   })
 })
+
+describe('accessibility', () => {
+  it('has one main landmark and a skip link that points to it', () => {
+    render(<App />)
+    const main = screen.getByRole('main')
+    expect(main).toHaveAttribute('id', 'main')
+    expect(screen.getByRole('link', { name: 'Перейти к содержимому' })).toHaveAttribute('href', '#main')
+  })
+
+  it('uses a valid autocomplete token on the contact field', () => {
+    render(<App />)
+    expect(document.getElementById('quote-contact')).toHaveAttribute('autocomplete', 'tel')
+  })
+})

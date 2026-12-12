@@ -1,6 +1,7 @@
 // UI strings for the quote form, catalog details and assistant fallback.
 const siteCopy = {
   ru: {
+    skipToContent: 'Перейти к содержимому',
     form: {
       model: 'Модель',
       article: 'Артикул',
@@ -55,6 +56,7 @@ const siteCopy = {
     },
   },
   en: {
+    skipToContent: 'Skip to content',
     form: {
       model: 'Model',
       article: 'Article',
@@ -109,6 +111,7 @@ const siteCopy = {
     },
   },
   uz: {
+    skipToContent: 'Asosiy qismga o‘tish',
     form: {
       model: 'Model',
       article: 'Artikul',
@@ -163,6 +166,7 @@ const siteCopy = {
     },
   },
   zh: {
+    skipToContent: '跳到主要内容',
     form: {
       model: '款式',
       article: '货号',
@@ -217,6 +221,7 @@ const siteCopy = {
     },
   },
   tr: {
+    skipToContent: 'İçeriğe geç',
     form: {
       model: 'Model',
       article: 'Ürün kodu',
