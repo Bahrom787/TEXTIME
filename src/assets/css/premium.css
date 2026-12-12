@@ -1086,3 +1086,10 @@
 @media (max-width: 860px) {
   .footer__copy { padding-bottom: 72px; }
 }
+
+/* Панель ИИ-помощника на телефоне: по 16px с обеих сторон, не уходит за левый край */
+@media (max-width: 560px) {
+  .ai-assistant__panel {
+    width: calc(100vw - 32px);
+  }
+}

@@ -107,7 +107,7 @@ const translations = {
         },
         placeholders: {
           sizes: 'XS–XXL',
-          material: 'Например, French Terry 340 GSM',
+          material: 'French Terry 340 GSM',
         },
         brandingOptions: ['Не требуется', 'Вышивка', 'Печать', 'Бирки и упаковка', 'Нужна консультация'],
       },
@@ -258,7 +258,7 @@ const translations = {
         },
         placeholders: {
           sizes: 'XS–XXL',
-          material: 'For example, French Terry 340 GSM',
+          material: 'French Terry 340 GSM',
         },
         brandingOptions: ['Not required', 'Embroidery', 'Print', 'Labels and packaging', 'Need consultation'],
       },
@@ -409,7 +409,7 @@ const translations = {
         },
         placeholders: {
           sizes: 'XS–XXL',
-          material: 'Masalan, French Terry 340 GSM',
+          material: 'French Terry 340 GSM',
         },
         brandingOptions: ['Kerak emas', 'Kashta', 'Bosma', 'Yorliq va qadoqlash', 'Maslahat kerak'],
       },
@@ -560,7 +560,7 @@ const translations = {
         },
         placeholders: {
           sizes: 'XS–XXL',
-          material: '例如 French Terry 340 GSM',
+          material: 'French Terry 340 GSM',
         },
         brandingOptions: ['不需要', '刺绣', '印花', '吊牌和包装', '需要咨询'],
       },
@@ -711,7 +711,7 @@ const translations = {
         },
         placeholders: {
           sizes: 'XS–XXL',
-          material: 'Örneğin, French Terry 340 GSM',
+          material: 'French Terry 340 GSM',
         },
         brandingOptions: ['Gerekli değil', 'Nakış', 'Baskı', 'Etiket ve paketleme', 'Danışma gerekli'],
       },
