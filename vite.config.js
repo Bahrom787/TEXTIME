@@ -21,6 +21,29 @@ const serviceWorkerBuildId = () => {
   }
 }
 
+// Starts downloading the two Roboto files together with the page, so text switches to Roboto sooner.
+const preloadFonts = () => {
+  let base = '/'
+  return {
+    name: 'textime-preload-fonts',
+    apply: 'build',
+    configResolved(config) {
+      base = config.base
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const fonts = Object.keys(ctx.bundle || {}).filter(name => /Roboto-(Regular|Medium)-.*\.woff2$/.test(name))
+        return fonts.map(name => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `${base}${name}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head',
+        }))
+      },
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   // GitHub Pages serves the site from /TEXTIME/; Vercel and local dev serve it from /.
@@ -28,7 +51,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react(), serviceWorkerBuildId()],
+    plugins: [react(), serviceWorkerBuildId(), preloadFonts()],
     css: {
       devSourcemap: true,
     },

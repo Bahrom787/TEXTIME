@@ -1,15 +1,19 @@
+import { useRef } from 'react'
 import { heroImage as configuredHeroImage } from '../../config/contacts'
 import BlurText from '../ui/BlurText'
 import Marquee from '../ui/Marquee'
 import { ArrowIcon } from '../ui/icons'
+import usePauseOffscreen from '../ui/usePauseOffscreen'
 
 const Desc = ({ locale, heroImage = configuredHeroImage }) => {
   const { hero } = locale
+  const heroRef = useRef(null)
+  usePauseOffscreen(heroRef)
   const imageSrc = heroImage ? `${import.meta.env.BASE_URL}${heroImage.src.replace(/^\//, '')}` : ''
   const benefits = String(hero.benefits || '').split(/\s*[·•|]\s*/).filter(Boolean)
 
   return (
-    <div className={`header__content hero ${heroImage ? 'header__content--with-photo' : ''}`} id="top">
+    <div ref={heroRef} className={`header__content hero ${heroImage ? 'header__content--with-photo' : ''}`} id="top">
       <div className="hero__backdrop" aria-hidden="true">
         <div className="hero__aurora" />
         <div className="hero__grid" />

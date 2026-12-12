@@ -4,6 +4,7 @@ import ProductSpecs from './ProductSpecs'
 import { getColorName, getQuoteSelection } from './productQuote'
 import { getCatalogCopy, translateProductName, translateType } from '../../data/catalogTranslations'
 import { getSiteCopy } from '../../i18n/siteCopy'
+import { productPhoto, productThumb } from '../../lib/productImage'
 
 const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRequest = () => {} }) => {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -40,7 +41,7 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
     <>
       <div className="product-card spotlight tilt">
         <div className="product-image">
-          <img src={displayImage} alt={displayName} loading="lazy" decoding="async" />
+          <img {...productPhoto(displayImage)} alt={displayName} width="960" height="1280" loading="lazy" decoding="async" />
         </div>
 
         <div className="product-info">
@@ -62,7 +63,7 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
                     aria-pressed={index === selectedVariantIndex}
                     title={colorLabel}
                   >
-                    <img src={variant.image} alt="" loading="lazy" decoding="async" />
+                    <img src={productThumb(variant.image)} alt="" width="160" height="213" loading="lazy" decoding="async" />
                   </button>
                 )
               })}

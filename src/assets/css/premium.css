@@ -1167,3 +1167,51 @@
 @media (prefers-reduced-motion: reduce) {
   .install-prompt { animation: none; }
 }
+
+/* ---------- Performance: same look, less work for the phone ---------- */
+/* Title words appear sooner, so the main heading is on screen earlier. */
+.blur-text__word {
+  animation-duration: .7s;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* The soft glow pulse repainted every button all the time; now it pulses only on the main hero button. */
+.button--primary,
+.catalog-button,
+.price-button,
+.modal-price-button {
+  animation: none;
+  box-shadow: 0 18px 55px rgba(255, 181, 73, 0.18);
+}
+
+.hero__actions .button--primary {
+  animation: softPulse 4.5s ease-in-out infinite;
+}
+
+/* The blurred glow is drawn once and then only moved. */
+.hero__aurora {
+  will-change: transform;
+}
+
+/* Hero effects stop while the hero is scrolled out of view. */
+.hero.is-paused *,
+.hero.is-paused *::before,
+.hero.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --glass-blur: 10px;
+  }
+
+  .hero__grid {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__actions .button--primary {
+    animation: none;
+  }
+}

@@ -1,11 +1,17 @@
+/* Roboto trimmed to Latin, Cyrillic and Uzbek/Turkish letters (woff2, ~40 KB each).
+   Text shows at once in the system font and switches to Roboto when it arrives. */
 @font-face {
     font-family: 'Roboto';
-    src: url(../fonts/Roboto-Regular.ttf);
+    src: url(../fonts/Roboto-Regular.woff2) format('woff2');
     font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Roboto';
-    src: url(../fonts/Roboto-Medium.ttf);
+    src: url(../fonts/Roboto-Medium.woff2) format('woff2');
     font-weight: 500;
+    font-style: normal;
+    font-display: swap;
 }

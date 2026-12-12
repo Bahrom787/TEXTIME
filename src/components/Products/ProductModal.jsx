@@ -5,6 +5,7 @@ import { getColorName } from './productQuote'
 import { getCatalogCopy, translateProductName, translateType } from '../../data/catalogTranslations'
 import { getSiteCopy } from '../../i18n/siteCopy'
 import useDialogFocus from './useDialogFocus'
+import { MODAL_SIZES, productPhoto, productThumb } from '../../lib/productImage'
 import useModalPresence from './useModalPresence'
 
 const ProductModal = ({
@@ -57,7 +58,7 @@ const ProductModal = ({
             {hasVariants && (
               <button type="button" className="modal-nav prev" onClick={() => goToVariant(-1)} aria-label={copy.prevColor} />
             )}
-            <img src={displayImage} alt={displayName} decoding="async" />
+            <img {...productPhoto(displayImage, MODAL_SIZES)} alt={displayName} decoding="async" />
             {hasVariants && (
               <button type="button" className="modal-nav next" onClick={() => goToVariant(1)} aria-label={copy.nextColor} />
             )}
@@ -86,7 +87,7 @@ const ProductModal = ({
                         aria-pressed={index === selectedVariantIndex}
                         title={colorLabel}
                       >
-                        <img src={variant.image} alt="" loading="lazy" decoding="async" />
+                        <img src={productThumb(variant.image)} alt="" loading="lazy" decoding="async" />
                       </button>
                     )
                   })}
