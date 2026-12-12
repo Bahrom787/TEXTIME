@@ -84,7 +84,7 @@
 }
 
 [data-theme="light"] .nav {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.86);
 }
 
 .menu a {
@@ -397,6 +397,14 @@
 [data-theme="light"] .section-label,
 [data-theme="light"] .eyebrow {
   color: #8a5a15;
+}
+
+/* The quote section stays dark in both themes, so its pill does too */
+.quote-section .section-label,
+[data-theme="light"] .quote-section .section-label {
+  color: var(--gold);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- Spotlight cards (Magic UI: Magic Card) ---------- */
@@ -806,7 +814,26 @@
 }
 
 .contact a {
-  transition: transform .3s var(--ease-out), box-shadow .3s ease;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: #15151c;
+  transition: transform .3s var(--ease-out), box-shadow .3s ease, border-color .3s ease;
+}
+
+/* Brand colours stay as drawn: no inversion, the dark chip keeps the white mail icon visible */
+.contact img,
+[data-theme="light"] .contact img {
+  width: 24px;
+  height: 24px;
+  filter: none;
+}
+
+.contact a:hover {
+  border-color: rgba(255, 181, 73, 0.5);
 }
 
 .contact a:hover {
@@ -951,4 +978,10 @@
     --rx: 0deg !important;
     --ry: 0deg !important;
   }
+}
+
+/* An older shared rule set .back-to-top to position: relative, which dropped the
+   button into the page flow under the footer. Keep it floating beside the assistant. */
+.back-to-top {
+  position: fixed;
 }
