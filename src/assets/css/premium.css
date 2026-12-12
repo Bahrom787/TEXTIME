@@ -1,0 +1,954 @@
+/* =========================================================
+   TEXTIME premium layer
+   Patterns adapted from Magic UI, Eldora UI, Animata and Uiverse,
+   written in plain CSS. Loaded after main.css.
+   Accents per screen: brand gold, violet glow, shimmer on the main button.
+   ========================================================= */
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --gold: #ffb549;
+  --gold-soft: #f4e2b9;
+  --gold-deep: #c98a1e;
+  --violet: #8a5eff;
+  --gold-gradient: linear-gradient(135deg, #ffb549 0%, #ffd08a 45%, #f4e2b9 100%);
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.09);
+  --text-muted: rgba(246, 243, 239, 0.72);
+  --glass-blur: 18px;
+  --radius-lg: 24px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+[data-theme="light"] {
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --line: rgba(20, 16, 10, 0.09);
+  --text-muted: rgba(26, 26, 26, 0.7);
+  --gold-deep: #9a6410;
+}
+
+::selection {
+  color: #05050b;
+  background: rgba(255, 181, 73, 0.6);
+}
+
+/* ---------- Scroll progress (Magic UI: Scroll Progress) ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 120;
+  height: 2px;
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--gold));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Gradient text ---------- */
+.text-gradient {
+  background: linear-gradient(110deg, #ffb549 0%, #ffe3b0 35%, #b79bff 70%, #ffb549 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+[data-theme="light"] .text-gradient {
+  background-image: linear-gradient(110deg, #c27a0e 0%, #e09a2a 35%, #6b3fe0 70%, #c27a0e 100%);
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- Navbar: glass panel + sliding underline (Uiverse / Animata) ---------- */
+.nav {
+  background: rgba(5, 5, 11, 0.55);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="light"] .nav {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.menu a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform .35s var(--ease-out);
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Buttons: shimmer (Magic UI: Shimmer Button) ---------- */
+.button {
+  gap: 10px;
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  transition: transform .3s var(--ease-out);
+}
+
+.button:hover svg {
+  transform: translateX(3px);
+}
+
+.button--primary {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--gold-gradient);
+  box-shadow: 0 10px 30px rgba(255, 181, 73, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.button--shimmer {
+  isolation: isolate;
+}
+
+.button--shimmer::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 70%, rgba(255, 255, 255, 0.95) 80%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1.5px;
+  animation: beamSpin 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.button--ghost {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@keyframes beamSpin {
+  to { --beam-angle: 360deg; }
+}
+
+/* ---------- Hero (Eldora UI hero, Magic UI Retro Grid + Aurora) ---------- */
+.hero {
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 110px;
+  padding-bottom: 60px;
+}
+
+.hero::before {
+  display: none;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 80%;
+  background:
+    radial-gradient(40% 50% at 25% 40%, rgba(255, 181, 73, 0.28), transparent 70%),
+    radial-gradient(35% 45% at 75% 30%, rgba(138, 94, 255, 0.3), transparent 70%),
+    radial-gradient(30% 40% at 55% 70%, rgba(255, 208, 138, 0.14), transparent 70%);
+  filter: blur(30px);
+  animation: auroraFloat 16s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .hero__aurora {
+  opacity: 0.75;
+}
+
+.hero__grid {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 60%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  animation: gridMove 14s linear infinite;
+}
+
+[data-theme="light"] .hero__grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 16, 10, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 16, 10, 0.08) 1px, transparent 1px);
+}
+
+@keyframes auroraFloat {
+  0% { transform: translate3d(-3%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, 4%, 0) scale(1.08); }
+}
+
+@keyframes gridMove {
+  to { background-position: 0 64px; }
+}
+
+.hero .hero__inner {
+  z-index: 1;
+  gap: 24px;
+  animation: none;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  animation: fadeUp .7s var(--ease-out) both;
+}
+
+.hero__badge-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(255, 181, 73, 0.6);
+  animation: pulseDot 2.2s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 181, 73, 0.55); }
+  80%, 100% { box-shadow: 0 0 0 10px rgba(255, 181, 73, 0); }
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6.4vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.blur-text__word {
+  display: inline-block;
+  animation: blurIn .9s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+
+@keyframes blurIn {
+  from { opacity: 0; filter: blur(12px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero__lead,
+.hero__actions,
+.hero__benefits {
+  animation: fadeUp .9s var(--ease-out) both;
+}
+
+.hero__lead { animation-delay: .45s; }
+.hero__actions { animation-delay: .6s; }
+.hero__benefits { animation-delay: .75s; }
+
+.hero .hero__lead {
+  max-width: 640px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.hero__benefits {
+  max-width: 720px;
+  margin: 18px auto 0;
+  --marquee-gap: 12px;
+}
+
+.hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero__chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ---------- Marquee (Magic UI: Marquee) ---------- */
+.marquee {
+  --marquee-gap: 16px;
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--marquee-gap);
+  min-width: 100%;
+  justify-content: space-around;
+  animation: marqueeScroll var(--marquee-duration, 30s) linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  to { transform: translateX(calc(-100% - var(--marquee-gap))); }
+}
+
+/* ---------- Section labels: small glass pill ---------- */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  width: fit-content;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  font-weight: 700;
+}
+
+.section-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+[data-theme="light"] .section-label,
+[data-theme="light"] .eyebrow {
+  color: #8a5a15;
+}
+
+/* ---------- Spotlight cards (Magic UI: Magic Card) ---------- */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 181, 73, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* ---------- About: Bento grid (Magic UI: Bento Grid) ---------- */
+.about {
+  background: transparent;
+}
+
+[data-theme="light"] .about {
+  background: #ffffff;
+}
+
+.bento {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bento__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 210px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  overflow: hidden;
+  transition: border-color .35s ease, transform .35s var(--ease-out), opacity .65s ease !important;
+}
+
+[data-theme="light"] .bento__item {
+  background: #f8f6f3;
+}
+
+.bento__item:hover {
+  border-color: rgba(255, 181, 73, 0.35);
+}
+
+.bento__item:nth-child(1),
+.bento__item:nth-child(6) {
+  grid-column: span 2;
+}
+
+.bento__item:nth-child(1) {
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(138, 94, 255, 0.18), transparent 55%),
+    var(--surface);
+}
+
+.bento__item:nth-child(6) {
+  background:
+    radial-gradient(120% 120% at 0% 100%, rgba(255, 181, 73, 0.16), transparent 55%),
+    var(--surface);
+}
+
+.bento__item strong {
+  margin: 6px 0 0;
+  font-size: 1.12rem;
+}
+
+.bento__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--gold);
+  background: var(--surface-strong);
+}
+
+[data-theme="light"] .bento__icon {
+  color: var(--gold-deep);
+}
+
+.bento__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bento__item.reveal-on-scroll {
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ---------- Product cards: glass, border beam, tilt ---------- */
+.product-card {
+  border-color: var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+}
+
+.product-card.tilt.is-revealed,
+.product-card.tilt:not(.reveal-on-scroll) {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .25s var(--ease-out), border-color .35s ease, box-shadow .35s ease, opacity .65s ease;
+}
+
+.product-card.tilt:hover {
+  --lift: -6px;
+}
+
+/* Border beam (Magic UI: Border Beam): a light runs round the card edge on hover */
+.product-card::before {
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), transparent 0 65%, var(--gold) 78%, var(--violet) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+  animation: beamSpin 3.5s linear infinite;
+}
+
+.product-card.spotlight::after {
+  z-index: 2;
+}
+
+.product-card .product-image img {
+  transition: transform .6s var(--ease-out);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+[data-theme="light"] .product-card {
+  background: #ffffff;
+}
+
+/* ---------- Materials marquee ---------- */
+.materials-marquee {
+  --marquee-gap: 16px;
+  padding: 6px 0;
+}
+
+.materials-marquee .b2b-card {
+  flex: 0 0 auto;
+  width: min(300px, 78vw);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.materials-marquee .b2b-card h3 {
+  font-size: 1.15rem;
+}
+
+.materials-marquee .b2b-card p {
+  color: var(--text-muted);
+}
+
+/* ---------- Process: steps with a line that fills on scroll (Animata) ---------- */
+.process-list {
+  position: relative;
+  padding-top: 8px;
+}
+
+.process-list::before,
+.process-list::after {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 21px;
+  right: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.process-list::after {
+  background: linear-gradient(90deg, var(--gold), var(--violet));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.6s var(--ease-out) .2s;
+}
+
+.process-list.is-revealed::after {
+  transform: scaleX(1);
+}
+
+.process-list li {
+  position: relative;
+  z-index: 1;
+  opacity: 0.35;
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 220ms + 200ms);
+}
+
+.process-list.is-revealed li,
+.process-list:not(.reveal-on-scroll) li {
+  opacity: 1;
+  transform: none;
+}
+
+.process-list span {
+  position: relative;
+  color: #05050b;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 0 6px var(--process-ring, #0b0b12), 0 8px 24px rgba(255, 181, 73, 0.25);
+}
+
+[data-theme="light"] .process-list span {
+  --process-ring: #efece7;
+}
+
+.b2b-section--muted {
+  --process-ring: #0f0f16;
+}
+
+/* ---------- Private label: Shine Border (Magic UI) ---------- */
+.shine-border {
+  position: relative;
+  padding: 44px;
+  border-radius: 28px;
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(138, 94, 255, 0.16), transparent 60%),
+    var(--surface);
+  isolation: isolate;
+}
+
+.shine-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam-angle), rgba(255, 181, 73, 0.15), var(--gold) 20%, rgba(138, 94, 255, 0.8) 40%, rgba(255, 181, 73, 0.15) 60%, rgba(255, 181, 73, 0.15));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beamSpin 7s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- FAQ: smooth accordion (Animata) ---------- */
+.faq-list {
+  interpolate-size: allow-keywords;
+}
+
+.faq-list details {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color .3s ease, background-color .3s ease;
+}
+
+.faq-list details[open] {
+  border-color: rgba(255, 181, 73, 0.35);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform .35s var(--ease-out);
+  opacity: 0.7;
+}
+
+.faq-list details[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.faq-list details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete;
+}
+
+.faq-list details[open]::details-content {
+  block-size: auto;
+}
+
+/* ---------- Quote form: glass panel, glowing inputs (Uiverse) ---------- */
+.quote-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0a10;
+}
+
+.quote-section::before {
+  content: '';
+  position: absolute;
+  inset: -30% -10% auto auto;
+  z-index: -1;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(138, 94, 255, 0.22), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.quote-form {
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  border-radius: 12px;
+  transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.quote-form input:hover,
+.quote-form select:hover,
+.quote-form textarea:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  border-color: rgba(255, 181, 73, 0.8);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 4px rgba(255, 181, 73, 0.16), 0 0 24px rgba(255, 181, 73, 0.12);
+}
+
+.quote-form input:focus-visible,
+.quote-form select:focus-visible,
+.quote-form textarea:focus-visible {
+  outline: none;
+}
+
+/* ---------- Footer links ---------- */
+.footer__link {
+  position: relative;
+  width: fit-content;
+}
+
+.footer__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .35s var(--ease-out);
+}
+
+.footer__link:hover::after {
+  transform: scaleX(1);
+}
+
+.contact a {
+  transition: transform .3s var(--ease-out), box-shadow .3s ease;
+}
+
+.contact a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(255, 181, 73, 0.2);
+}
+
+/* ---------- Reveal: blur fade (Magic UI: Blur Fade) ---------- */
+.reveal-on-scroll {
+  filter: blur(6px);
+  transition: opacity .7s ease, transform .7s var(--ease-out), filter .7s ease;
+}
+
+.reveal-on-scroll.is-revealed {
+  filter: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento__item:nth-child(1),
+  .bento__item:nth-child(6) {
+    grid-column: span 2;
+  }
+
+  .process-list::before,
+  .process-list::after {
+    top: 8px;
+    bottom: 8px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .process-list::after {
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  .process-list.is-revealed::after {
+    transform: scaleY(1);
+  }
+
+  .shine-border {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 96px;
+  }
+
+  .hero__grid {
+    background-size: 44px 44px;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .bento__item:nth-child(1),
+  .bento__item:nth-child(6) {
+    grid-column: auto;
+  }
+
+  .bento__item {
+    min-height: 0;
+    padding: 22px;
+  }
+
+  .quote-form {
+    padding: 18px;
+  }
+}
+
+/* ---------- Touch screens: no tilt or spotlight ---------- */
+@media (hover: none) {
+  .spotlight::after {
+    display: none;
+  }
+
+  .product-card.tilt:hover {
+    --lift: 0px;
+  }
+}
+
+/* ---------- Reduced motion: everything still, content in place ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__aurora,
+  .hero__grid,
+  .hero__badge-dot,
+  .text-gradient,
+  .button--shimmer::before,
+  .shine-border::before,
+  .blur-text__word,
+  .hero__badge,
+  .hero__lead,
+  .hero__actions,
+  .hero__benefits {
+    animation: none !important;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+    animation: none !important;
+  }
+
+  .marquee__track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .materials-marquee .marquee__track {
+    width: 100%;
+  }
+
+  .reveal-on-scroll {
+    filter: none;
+  }
+
+  .process-list li,
+  .process-list::after {
+    transition: none;
+  }
+
+  .faq-list details::details-content {
+    transition: none;
+  }
+
+  .product-card.tilt {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+  }
+}

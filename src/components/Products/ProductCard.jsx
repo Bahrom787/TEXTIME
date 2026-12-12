@@ -38,7 +38,7 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
 
   return (
     <>
-      <div className="product-card">
+      <div className="product-card spotlight tilt">
         <div className="product-image">
           <img src={displayImage} alt={displayName} loading="lazy" decoding="async" />
         </div>

@@ -9,6 +9,8 @@ import AiAssistant from './components/AiAssistant/AiAssistant'
 import translations from './translations'
 import B2BSections from './components/Main/B2BSections'
 import { emptyQuote } from './lib/quote'
+import ScrollProgress from './components/ui/ScrollProgress'
+import usePointerEffects from './components/ui/usePointerEffects'
 
 const titleByLanguage = {
   ru: 'TEXTIME — оптовое производство одежды',
@@ -60,6 +62,7 @@ const App = () => {
   const [theme, setTheme] = useState(getStoredTheme)
   const [language, setLanguage] = useState(getStoredLanguage)
   const [quote, setQuote] = useState(getStoredQuote)
+  usePointerEffects()
   const locale = useMemo(() => translations[language] ?? translations.ru, [language])
 
   useEffect(() => {
@@ -99,7 +102,7 @@ const App = () => {
 
   useEffect(() => {
     const revealItems = document.querySelectorAll(
-      '.about__text-block, .about__item, .collection-header, .product-card, .footer__wrapper',
+      '.about__text-block, .about__item, .collection-header, .product-card, .footer__wrapper, .b2b-section .section-label, .b2b-section h2, .process-list, .private-label, .faq-list details, .quote-layout > *',
     )
 
     if (!revealItems.length) return
@@ -153,6 +156,7 @@ const App = () => {
 
   return (
     <div className={`app theme-${theme}`}>
+      <ScrollProgress />
       <Navbar
         locale={locale}
         theme={theme}

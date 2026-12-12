@@ -80,7 +80,7 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
       <p>{copy.error}</p>
       <a className="quote-form__telegram" href={contacts.telegram} target="_blank" rel="noopener noreferrer">{copy.telegram}</a>
     </div>}
-    <button className="button button--primary quote-form__wide" type="submit" disabled={status === 'sending'}>
+    <button className="button button--primary button--shimmer quote-form__wide" type="submit" disabled={status === 'sending'}>
       {status === 'sending' ? copy.sending : status === 'error' ? copy.retry : b2b.quote.submit}
     </button>
   </form>
