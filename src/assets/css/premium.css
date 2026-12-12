@@ -1090,6 +1090,10 @@
 /* Панель ИИ-помощника на телефоне: по 16px с обеих сторон, не уходит за левый край */
 @media (max-width: 560px) {
   .ai-assistant__panel {
-    width: calc(100vw - 32px);
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 82px;
+    width: auto;
   }
 }
