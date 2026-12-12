@@ -1055,3 +1055,18 @@
     padding-top: 84px;
   }
 }
+
+/* The private-label card is the container itself. Where the container fills the
+   screen, keep the card off the screen edges, in line with the other cards. */
+@media (max-width: 1280px) {
+  .container.shine-border {
+    width: auto;
+    margin-inline: clamp(14px, 3.6vw, 28px);
+  }
+}
+
+@media (max-width: 480px) {
+  .container.shine-border {
+    padding: 26px 18px;
+  }
+}
