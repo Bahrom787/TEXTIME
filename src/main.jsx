@@ -4,6 +4,7 @@ import './assets/css/fonts.css'
 import './assets/css/main.css'
 import './assets/css/premium.css'
 import App from './App.jsx'
+import { registerServiceWorker } from './lib/pwa'
 
 const rootElement = document.getElementById('root')
 
@@ -16,3 +17,5 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 )
+
+registerServiceWorker()

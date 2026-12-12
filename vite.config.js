@@ -1,5 +1,25 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+// Gives every build its own service worker caches, so a new publish never serves old files.
+const serviceWorkerBuildId = () => {
+  let outDir = 'dist'
+  return {
+    name: 'textime-sw-build-id',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const file = resolve(outDir, 'sw.js')
+      if (!existsSync(file)) return
+      const buildId = Date.now().toString(36)
+      writeFileSync(file, readFileSync(file, 'utf8').replace(/__BUILD_ID__/g, buildId))
+    },
+  }
+}
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
@@ -8,7 +28,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react()],
+    plugins: [react(), serviceWorkerBuildId()],
     css: {
       devSourcemap: true,
     },

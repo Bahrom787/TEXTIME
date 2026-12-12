@@ -10,6 +10,7 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
   const [status, setStatus] = useState('idle')
   const [errors, setErrors] = useState({})
   const [honey, setHoney] = useState('')
+  const [offline, setOffline] = useState(false)
 
   const update = key => event => {
     const value = event.target.value
@@ -30,6 +31,10 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
     }
     if (honey) { setStatus('success'); return }
 
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false
+    setOffline(isOffline)
+    if (isOffline) { setStatus('error'); return }
+
     setStatus('sending')
     try {
       const page = typeof window !== 'undefined' ? window.location.href : ''
@@ -38,6 +43,7 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
       onQuoteChange(emptyQuote())
     } catch (error) {
       console.error('[quote] sending failed', error)
+      setOffline(typeof navigator !== 'undefined' && navigator.onLine === false)
       setStatus('error')
     }
   }
@@ -77,7 +83,7 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
       <input type="text" name="_honey" tabIndex="-1" autoComplete="off" value={honey} onChange={event => setHoney(event.target.value)} />
     </div>
     {status === 'error' && <div className="quote-form__wide quote-form__alert" role="alert">
-      <p>{copy.error}</p>
+      <p>{offline ? copy.offline : copy.error}</p>
       <a className="quote-form__telegram" href={contacts.telegram} target="_blank" rel="noopener noreferrer">{copy.telegram}</a>
     </div>}
     <button className="button button--primary button--shimmer quote-form__wide" type="submit" disabled={status === 'sending'}>

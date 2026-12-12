@@ -6,6 +6,7 @@ import Desc from './components/Header/Desc'
 import Collection from './components/Products/Collection'
 import BackToTop from './components/BackToTop/BackToTop'
 import AiAssistant from './components/AiAssistant/AiAssistant'
+import InstallPrompt from './components/InstallPrompt/InstallPrompt'
 import translations from './translations'
 import B2BSections from './components/Main/B2BSections'
 import { emptyQuote } from './lib/quote'
@@ -77,6 +78,7 @@ const App = () => {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#05050b' : '#f5f3f0')
     localStorage.setItem('textime-theme', theme)
   }, [theme])
 
@@ -171,6 +173,7 @@ const App = () => {
       <Footer locale={locale} language={language} />
       <BackToTop language={language} />
       <AiAssistant language={language} locale={locale} />
+      <InstallPrompt language={language} />
     </div>
   )
 }

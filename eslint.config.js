@@ -37,6 +37,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['public/sw.js'],
+    languageOptions: { globals: globals.serviceworker, sourceType: 'script' },
+  },
+  {
     files: ['api/**/*.js', 'vite.config.js'],
     languageOptions: { globals: globals.node },
   },

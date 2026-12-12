@@ -66,4 +66,20 @@ describe('QuoteForm', () => {
     await waitFor(() => expect(screen.getByText(copy.success)).toBeInTheDocument())
     expect(send).toHaveBeenCalledTimes(2)
   })
+  it('keeps the data and says there is no internet when sent offline', async () => {
+    const send = vi.fn()
+    const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false)
+    try {
+      render(<Harness send={send} initial={{ model: 'Поло' }} />)
+      fill(copy.quantity, '300')
+      fill(copy.contact, '@buyer_shop')
+      fireEvent.click(screen.getByRole('button', { name: translations.ru.b2b.quote.submit }))
+      expect(await screen.findByText(copy.offline)).toBeInTheDocument()
+      expect(send).not.toHaveBeenCalled()
+      expect(screen.getByLabelText(new RegExp(`^${copy.model}`))).toHaveValue('Поло')
+      expect(screen.getByRole('button', { name: copy.retry })).toBeInTheDocument()
+    } finally {
+      onLine.mockRestore()
+    }
+  })
 })

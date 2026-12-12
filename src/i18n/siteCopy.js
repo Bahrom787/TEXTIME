@@ -14,6 +14,7 @@ const siteCopy = {
       successText: 'Менеджер TEXTIME свяжется с вами по указанному контакту.',
       newRequest: 'Отправить ещё одну заявку',
       error: 'Не удалось отправить заявку. Введённые данные сохранены: попробуйте ещё раз или напишите нам в Telegram.',
+      offline: 'Нет подключения к интернету. Данные сохранены: отправьте заявку, когда связь появится.',
       retry: 'Повторить отправку',
       telegram: 'Написать в Telegram',
       errors: {
@@ -27,6 +28,13 @@ const siteCopy = {
       closeMenu: 'Закрыть меню',
       backToTop: 'Наверх',
       chooseLanguage: 'Выбрать язык',
+    },
+    install: {
+      title: 'Приложение TEXTIME',
+      text: 'Установите сайт как приложение: каталог откроется с иконки за секунду.',
+      button: 'Установить',
+      ios: 'Нажмите «Поделиться», затем «На экран „Домой“».',
+      close: 'Не сейчас',
     },
     catalog: {
       article: 'Артикул:',
@@ -60,6 +68,7 @@ const siteCopy = {
       successText: 'A TEXTIME manager will contact you using the details you provided.',
       newRequest: 'Send another request',
       error: 'The request could not be sent. Your details are saved: try again or message us on Telegram.',
+      offline: 'No internet connection. Your details are saved: send the request once you are back online.',
       retry: 'Try again',
       telegram: 'Message on Telegram',
       errors: {
@@ -73,6 +82,13 @@ const siteCopy = {
       closeMenu: 'Close menu',
       backToTop: 'Back to top',
       chooseLanguage: 'Choose language',
+    },
+    install: {
+      title: 'TEXTIME app',
+      text: 'Install the site as an app and open the catalog from your home screen.',
+      button: 'Install',
+      ios: 'Tap Share, then “Add to Home Screen”.',
+      close: 'Not now',
     },
     catalog: {
       article: 'Article:',
@@ -106,6 +122,7 @@ const siteCopy = {
       successText: 'TEXTIME menejeri siz ko‘rsatgan kontakt orqali bog‘lanadi.',
       newRequest: 'Yana bir ariza yuborish',
       error: 'Arizani yuborib bo‘lmadi. Kiritilgan ma’lumotlar saqlandi: qayta urinib ko‘ring yoki Telegram orqali yozing.',
+      offline: 'Internet aloqasi yo‘q. Ma’lumotlar saqlandi: aloqa tiklangach arizani yuboring.',
       retry: 'Qayta yuborish',
       telegram: 'Telegramda yozish',
       errors: {
@@ -119,6 +136,13 @@ const siteCopy = {
       closeMenu: 'Menyuni yopish',
       backToTop: 'Yuqoriga',
       chooseLanguage: 'Tilni tanlash',
+    },
+    install: {
+      title: 'TEXTIME ilovasi',
+      text: 'Saytni ilova sifatida o‘rnating: katalog bosh ekrandan ochiladi.',
+      button: 'O‘rnatish',
+      ios: '«Ulashish» tugmasini bosing, so‘ng «Bosh ekranga qo‘shish».',
+      close: 'Hozir emas',
     },
     catalog: {
       article: 'Artikul:',
@@ -152,6 +176,7 @@ const siteCopy = {
       successText: 'TEXTIME 经理将通过您留下的联系方式与您联系。',
       newRequest: '再发送一份询价',
       error: '询价未能发送。您填写的内容已保留：请重试或通过 Telegram 联系我们。',
+      offline: '没有网络连接。您填写的信息已保存，联网后请再次提交。',
       retry: '重新发送',
       telegram: '在 Telegram 联系',
       errors: {
@@ -165,6 +190,13 @@ const siteCopy = {
       closeMenu: '关闭菜单',
       backToTop: '返回顶部',
       chooseLanguage: '选择语言',
+    },
+    install: {
+      title: 'TEXTIME 应用',
+      text: '将网站安装为应用，从主屏幕直接打开目录。',
+      button: '安装',
+      ios: '点击“分享”，然后选择“添加到主屏幕”。',
+      close: '以后再说',
     },
     catalog: {
       article: '货号：',
@@ -198,6 +230,7 @@ const siteCopy = {
       successText: 'TEXTIME yöneticisi belirttiğiniz iletişim bilgisi üzerinden size ulaşacak.',
       newRequest: 'Yeni bir talep gönder',
       error: 'Talep gönderilemedi. Girdiğiniz bilgiler kaydedildi: tekrar deneyin veya bize Telegram’dan yazın.',
+      offline: 'İnternet bağlantısı yok. Bilgileriniz kaydedildi: bağlantı gelince talebi gönderin.',
       retry: 'Tekrar gönder',
       telegram: 'Telegram’dan yaz',
       errors: {
@@ -211,6 +244,13 @@ const siteCopy = {
       closeMenu: 'Menüyü kapat',
       backToTop: 'Yukarı',
       chooseLanguage: 'Dil seçin',
+    },
+    install: {
+      title: 'TEXTIME uygulaması',
+      text: 'Siteyi uygulama olarak yükleyin, kataloğu ana ekrandan açın.',
+      button: 'Yükle',
+      ios: 'Paylaş’a dokunun, ardından “Ana Ekrana Ekle”yi seçin.',
+      close: 'Şimdi değil',
     },
     catalog: {
       article: 'Ürün kodu:',
