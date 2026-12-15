@@ -22,9 +22,15 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.82",
+    "@react-three/fiber": "^9.8.2",
+    "@shadergradient/react": "^2.4.20",
     "ai": "^7.0.70",
+    "camera-controls": "^3.1.2",
+    "lucide-react": "^1.92.0",
     "react": "~19.1.2",
-    "react-dom": "~19.1.2"
+    "react-dom": "~19.1.2",
+    "three": "^0.187.0",
+    "three-stdlib": "^2.36.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import ProductModal from './ProductModal'
 import ProductSpecs from './ProductSpecs'
 import { getColorName, getQuoteSelection } from './productQuote'
@@ -18,6 +18,13 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
   const displayType = selectedVariant ? selectedVariant.type : product.type
   const displayName = translateProductName(product, language)
   const selectedColor = getColorName(product, selectedVariantIndex, language)
+  const [loadedImage, setLoadedImage] = useState('')
+  const imageLoaded = loadedImage === displayImage
+  const markLoaded = () => setLoadedImage(displayImage)
+  // A cached image can finish before React attaches onLoad, so check on mount too.
+  const imageRef = useCallback(node => {
+    if (node?.complete && node.naturalWidth > 0) setLoadedImage(displayImage)
+  }, [displayImage])
 
   useEffect(() => {
     if (!hasVariants || selectedType === 'all') return
@@ -40,8 +47,8 @@ const ProductCard = ({ product, selectedType = 'all', language = 'ru', onQuoteRe
   return (
     <>
       <div className="product-card spotlight tilt">
-        <div className="product-image">
-          <img {...productPhoto(displayImage)} alt={displayName} width="960" height="1280" loading="lazy" decoding="async" />
+        <div className={`product-image ${imageLoaded ? 'is-loaded' : ''}`}>
+          <img ref={imageRef} {...productPhoto(displayImage)} alt={displayName} width="960" height="1280" loading="lazy" decoding="async" onLoad={markLoaded} onError={markLoaded} />
         </div>
 
         <div className="product-info">

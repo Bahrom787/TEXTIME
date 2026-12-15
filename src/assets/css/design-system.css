@@ -1,0 +1,369 @@
+/* =========================================================
+   TEXTIME design system layer
+   Loaded last. One expressive element (the silk shader in the hero);
+   everything around it stays calm: sentence-case labels, one glass recipe,
+   one motion curve, motion only where it answers a person's action.
+   ========================================================= */
+
+:root {
+  /* Radii by hierarchy, not one radius on everything */
+  --ds-radius-xs: 8px;
+  --ds-radius-sm: 12px;
+  --ds-radius-md: 18px;
+  --ds-radius-lg: 28px;
+  --ds-radius-pill: 999px;
+
+  /* One glass recipe */
+  --ds-glass-bg: rgba(14, 12, 22, 0.42);
+  --ds-glass-border: rgba(255, 255, 255, 0.14);
+  --ds-glass-highlight: rgba(255, 255, 255, 0.22);
+  --ds-glass-blur: 18px;
+  --ds-glass-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.65);
+
+  /* Motion */
+  --ds-ease: cubic-bezier(.2, .8, .2, 1);
+  --ds-fast: 160ms;
+  --ds-base: 280ms;
+
+  /* Silk fallback palette (matches the shader colours) */
+  --ds-silk-1: #ffb549;
+  --ds-silk-2: #3a2550;
+  --ds-silk-3: #05050b;
+  --ds-scrim: radial-gradient(120% 80% at 50% 42%, rgba(5, 5, 11, 0.18) 0%, rgba(5, 5, 11, 0.62) 70%, rgba(5, 5, 11, 0.9) 100%);
+}
+
+[data-theme="light"] {
+  --ds-glass-bg: rgba(255, 255, 255, 0.55);
+  --ds-glass-border: rgba(40, 28, 10, 0.12);
+  --ds-glass-highlight: rgba(255, 255, 255, 0.9);
+  --ds-glass-shadow: 0 18px 44px -26px rgba(60, 40, 10, 0.35);
+  --ds-silk-1: #ffc978;
+  --ds-silk-2: #f4e2b9;
+  --ds-silk-3: #f7f4ef;
+  --ds-scrim: radial-gradient(120% 80% at 50% 42%, rgba(247, 244, 239, 0.25) 0%, rgba(247, 244, 239, 0.7) 70%, rgba(247, 244, 239, 0.94) 100%);
+}
+
+/* ---------- Typography: sentence case labels ---------- */
+.eyebrow,
+.section-label,
+.filter-group label,
+.product-info .category,
+.product-modal-category,
+.theme-button {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow,
+.section-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.hero__badge {
+  letter-spacing: 0.01em;
+  font-size: 0.85rem;
+}
+
+/* ---------- Lucide icons ---------- */
+.lucide {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.lang-arrow {
+  display: inline-flex;
+  transition: transform var(--ds-base) var(--ds-ease);
+}
+
+.lang-arrow.is-open {
+  transform: rotate(180deg);
+}
+
+/* ---------- Glass surfaces (CSS fallback, and the frame for WebGL glass) ---------- */
+.glass-surface {
+  position: relative;
+  border: 1px solid var(--ds-glass-border);
+  background: var(--ds-glass-bg);
+  backdrop-filter: blur(var(--ds-glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--ds-glass-highlight), var(--ds-glass-shadow);
+  transition: background-color var(--ds-base) var(--ds-ease), border-color var(--ds-base) var(--ds-ease);
+}
+
+/* The WebGL layer draws the refraction behind these; keep only the edge. */
+.glass-surface.is-liquid {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 var(--ds-glass-highlight);
+}
+
+.liquid-glass-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ds-ease);
+}
+
+/* Floating panels share the same glass */
+.nav {
+  background: rgba(5, 5, 11, 0.5);
+  backdrop-filter: blur(var(--ds-glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(150%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .nav {
+  background: rgba(250, 248, 244, 0.72);
+  box-shadow: inset 0 -1px 0 rgba(40, 28, 10, 0.08);
+}
+
+.lang-menu {
+  border-radius: var(--ds-radius-md);
+  background: rgba(18, 16, 26, 0.78);
+  border: 1px solid var(--ds-glass-border);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] .lang-menu {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 0 #fff, 0 24px 60px -24px rgba(60, 40, 10, 0.3);
+}
+
+.product-modal-content,
+.modal-overlay > * {
+  border-radius: var(--ds-radius-lg);
+}
+
+.product-modal-overlay,
+.modal-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- Hero: silk ---------- */
+.hero__silk,
+.hero-shader,
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+}
+
+/* Static silk for devices without WebGL and for reduced motion */
+.hero__silk {
+  background:
+    radial-gradient(60% 55% at 18% 30%, color-mix(in srgb, var(--ds-silk-1) 55%, transparent) 0%, transparent 70%),
+    radial-gradient(55% 60% at 85% 70%, color-mix(in srgb, var(--ds-silk-2) 85%, transparent) 0%, transparent 72%),
+    linear-gradient(160deg, var(--ds-silk-3) 0%, var(--ds-silk-2) 55%, var(--ds-silk-3) 100%);
+  opacity: 0.55;
+}
+
+/* Phones and low-power devices: the silk drifts on the compositor instead of WebGL */
+.hero[data-graphics="lite"] .hero__silk {
+  inset: -12%;
+  animation: silkDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes silkDrift {
+  from { transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1.02); }
+  to { transform: translate3d(4%, 3%, 0) rotate(4deg) scale(1.08); }
+}
+
+.hero-shader {
+  opacity: 0;
+  animation: shaderIn 1.4s var(--ds-ease) .2s forwards;
+}
+
+.hero-shader canvas,
+.hero-shader__canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@keyframes shaderIn {
+  to { opacity: 1; }
+}
+
+.hero__scrim {
+  background: var(--ds-scrim);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__rail {
+  width: min(760px, 100%);
+  margin: 10px auto 0;
+  padding: 6px;
+  border-radius: var(--ds-radius-pill);
+}
+
+.hero__rail .hero__benefits {
+  margin: 0;
+}
+
+.hero__rail .hero__chip {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---------- Liquid logo ---------- */
+.liquid-logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.liquid-logo__mark {
+  position: relative;
+  display: inline-block;
+}
+
+.liquid-logo__canvas {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms var(--ds-ease);
+}
+
+.liquid-logo.is-live .liquid-logo__canvas {
+  opacity: 1;
+}
+
+/* The canvas paints the letters; the text stays for screen readers and selection. */
+.liquid-logo.is-live .liquid-logo__text {
+  color: transparent;
+  background: none;
+}
+
+.footer__brand {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+  overflow: hidden;
+}
+
+.footer__wordmark {
+  font-size: clamp(2.6rem, 11vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  margin-right: -0.18em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.footer__wordmark .liquid-logo__text {
+  background: linear-gradient(180deg, #fff1d6 0%, #ffb549 55%, #6b4310 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.9;
+}
+
+[data-theme="light"] .footer__wordmark .liquid-logo__text {
+  background-image: linear-gradient(180deg, #f1cf8c 0%, #b97a12 55%, #4a2f08 100%);
+}
+
+/* ---------- Product cards ---------- */
+.product-image {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.product-image:not(.is-loaded)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: skeleton 1.4s linear infinite;
+}
+
+[data-theme="light"] .product-image {
+  background-color: #efebe4;
+}
+
+[data-theme="light"] .product-image:not(.is-loaded)::before {
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+}
+
+.product-image img {
+  opacity: 0;
+  transition: opacity var(--ds-base) var(--ds-ease), transform .6s var(--ds-ease);
+}
+
+.product-image.is-loaded img {
+  opacity: 1;
+}
+
+@keyframes skeleton {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* Animated border only while keyboard focus is inside the card */
+.product-card:has(:focus-visible)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  animation: beamSpin 3.2s linear infinite;
+}
+
+/* ---------- Focus ---------- */
+:where(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+[data-theme="light"] :where(a, button, select, input, textarea, [tabindex]):focus-visible {
+  outline-color: #8a5a15;
+}
+
+/* ---------- Small screens: lighter effects ---------- */
+@media (max-width: 767px) {
+  :root {
+    --ds-glass-blur: 12px;
+  }
+
+  .hero__rail {
+    padding: 4px;
+  }
+
+  .footer__brand {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-shader {
+    animation: none;
+    opacity: 1;
+  }
+
+  .hero[data-graphics="lite"] .hero__silk {
+    animation: none;
+  }
+
+  .product-image:not(.is-loaded)::before,
+  .product-card:has(:focus-visible)::before {
+    animation: none;
+  }
+
+  .liquid-glass-layer,
+  .liquid-logo__canvas,
+  .product-image img {
+    transition: none;
+  }
+}

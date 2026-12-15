@@ -185,54 +185,6 @@
   pointer-events: none;
 }
 
-.hero__aurora {
-  position: absolute;
-  inset: -20% -10% auto;
-  height: 80%;
-  background:
-    radial-gradient(40% 50% at 25% 40%, rgba(255, 181, 73, 0.28), transparent 70%),
-    radial-gradient(35% 45% at 75% 30%, rgba(138, 94, 255, 0.3), transparent 70%),
-    radial-gradient(30% 40% at 55% 70%, rgba(255, 208, 138, 0.14), transparent 70%);
-  filter: blur(30px);
-  animation: auroraFloat 16s ease-in-out infinite alternate;
-}
-
-[data-theme="light"] .hero__aurora {
-  opacity: 0.75;
-}
-
-.hero__grid {
-  position: absolute;
-  left: -50%;
-  right: -50%;
-  bottom: -10%;
-  height: 60%;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-  background-size: 64px 64px;
-  transform: perspective(520px) rotateX(62deg);
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
-  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
-  animation: gridMove 14s linear infinite;
-}
-
-[data-theme="light"] .hero__grid {
-  background-image:
-    linear-gradient(to right, rgba(20, 16, 10, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 16, 10, 0.08) 1px, transparent 1px);
-}
-
-@keyframes auroraFloat {
-  0% { transform: translate3d(-3%, 0, 0) scale(1); }
-  100% { transform: translate3d(3%, 4%, 0) scale(1.08); }
-}
-
-@keyframes gridMove {
-  to { background-position: 0 64px; }
-}
-
 .hero .hero__inner {
   z-index: 1;
   gap: 24px;
@@ -533,7 +485,7 @@
   --lift: -6px;
 }
 
-/* Border beam (Magic UI: Border Beam): a light runs round the card edge on hover */
+/* Border beam (Magic UI: Border Beam): kept only for keyboard focus inside a card (see design-system.css) */
 .product-card::before {
   z-index: 3;
   padding: 1.5px;
@@ -548,10 +500,6 @@
   transition: opacity .35s ease;
 }
 
-.product-card:hover::before {
-  opacity: 1;
-  animation: beamSpin 3.5s linear infinite;
-}
 
 .product-card.spotlight::after {
   z-index: 2;
@@ -926,10 +874,6 @@
     padding-top: 96px;
   }
 
-  .hero__grid {
-    background-size: 44px 44px;
-  }
-
   .bento {
     grid-template-columns: 1fr;
   }
@@ -962,8 +906,6 @@
 
 /* ---------- Reduced motion: everything still, content in place ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hero__aurora,
-  .hero__grid,
   .hero__badge-dot,
   .text-gradient,
   .button--shimmer::before,
@@ -1188,11 +1130,6 @@
   animation: softPulse 4.5s ease-in-out infinite;
 }
 
-/* The blurred glow is drawn once and then only moved. */
-.hero__aurora {
-  will-change: transform;
-}
-
 /* Hero effects stop while the hero is scrolled out of view. */
 .hero.is-paused *,
 .hero.is-paused *::before,
@@ -1203,10 +1140,6 @@
 @media (max-width: 700px) {
   :root {
     --glass-blur: 10px;
-  }
-
-  .hero__grid {
-    animation: none;
   }
 }
 

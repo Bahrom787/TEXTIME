@@ -13,6 +13,7 @@ import { emptyQuote } from './lib/quote'
 import ScrollProgress from './components/ui/ScrollProgress'
 import usePointerEffects from './components/ui/usePointerEffects'
 import { getSiteCopy } from './i18n/siteCopy'
+import useGraphicsTier from './lib/graphics/useGraphicsTier'
 
 const titleByLanguage = {
   ru: 'TEXTIME — оптовое производство одежды',
@@ -65,6 +66,7 @@ const App = () => {
   const [language, setLanguage] = useState(getStoredLanguage)
   const [quote, setQuote] = useState(getStoredQuote)
   usePointerEffects()
+  const graphics = useGraphicsTier()
   const locale = useMemo(() => translations[language] ?? translations.ru, [language])
 
   useEffect(() => {
@@ -167,14 +169,15 @@ const App = () => {
         onToggleTheme={toggleTheme}
         language={language}
         onLanguageChange={setLanguage}
+        graphics={graphics}
       />
       <main id="main" tabIndex="-1">
-        <Desc locale={locale} />
+        <Desc locale={locale} theme={theme} graphics={graphics} />
         <Main locale={locale} />
         <Collection language={language} onQuoteRequest={requestQuote} />
         <B2BSections locale={locale} language={language} quote={quote} onQuoteChange={setQuote} />
       </main>
-      <Footer locale={locale} language={language} />
+      <Footer locale={locale} language={language} theme={theme} graphics={graphics} />
       <BackToTop language={language} />
       <AiAssistant language={language} locale={locale} />
       <InstallPrompt language={language} />

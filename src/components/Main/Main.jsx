@@ -1,6 +1,6 @@
-import { FactoryIcon, LayersIcon, ShieldCheckIcon, ShirtIcon, SlidersIcon, SparkIcon } from '../ui/icons'
+import { Factory, Handshake, Layers, ShieldCheck, Shirt, SlidersHorizontal } from 'lucide-react'
 
-const icons = [FactoryIcon, ShirtIcon, LayersIcon, ShieldCheckIcon, SlidersIcon, SparkIcon]
+const icons = [Factory, Shirt, Layers, ShieldCheck, SlidersHorizontal, Handshake]
 
 // Bento grid adapted from Magic UI "Bento Grid"; each tile is a "Magic Card"
 // with a glow that follows the cursor.
@@ -18,7 +18,7 @@ const Main = ({ locale }) => {
               const Icon = icons[index % icons.length]
               return (
                 <div className="about__item bento__item spotlight" key={index} style={{ '--i': index }}>
-                  <span className="bento__icon"><Icon /></span>
+                  <span className="bento__icon"><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
                   <strong>{item.title}</strong>
                   <p>{item.text}</p>
                 </div>

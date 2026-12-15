@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { getSiteCopy } from '../../i18n/siteCopy'
 import { lockScroll, unlockScroll } from '../../lib/scrollLock'
+import { ChevronDown, Moon, Sun } from 'lucide-react'
+import LiquidLogo from '../Visual/LiquidLogo'
 
-const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) => {
+const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange, graphics = 'off' }) => {
   const [isLangOpen, setIsLangOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const langButtonRef = useRef(null)
@@ -62,7 +64,7 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
   return (
     <nav className="nav">
       <div className='container nav__wrapper'>
-        <a href="#top" className="logo">TEXTIME</a>
+        <LiquidLogo as="a" href="#top" className="logo" mode="hover" enabled={graphics === 'full'} theme={theme} />
         <ul className="menu">
           <li><a href="#about">{locale.nav.about}</a></li>
           <li><a href="#collection">{locale.nav.collection}</a></li>
@@ -75,7 +77,7 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? locale.nav.light : locale.nav.dark}
           >
-            <span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
+            <span className="theme-icon" aria-hidden="true">{theme === 'dark' ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}</span>
             <span className="theme-label">{theme === 'dark' ? locale.nav.light : locale.nav.dark}</span>
           </button>
           <div className="lang-dropdown">
@@ -89,7 +91,7 @@ const Navbar = ({ locale, theme, onToggleTheme, language, onLanguageChange }) =>
               aria-haspopup="listbox"
             >
               <span className="lang-label">{currentLang.label}</span>
-              <span className="lang-arrow" aria-hidden="true">{isLangOpen ? '▲' : '▼'}</span>
+              <span className={`lang-arrow ${isLangOpen ? 'is-open' : ''}`} aria-hidden="true"><ChevronDown size={14} strokeWidth={2.2} /></span>
             </button>
             {isLangOpen && (
               <ul className="lang-menu" role="listbox">
