@@ -208,9 +208,15 @@
 .hero .hero__inner {
   position: relative;
   z-index: 2;
+  min-width: 0;
+  max-width: min(860px, 100%);
 }
 
 .hero__rail {
+  /* grid item: without min-width 0 the marquee's nowrap chips set the
+     column's min-content and push the whole hero wider than the screen */
+  min-width: 0;
+  overflow: hidden;
   width: min(760px, 100%);
   margin: 10px auto 0;
   padding: 6px;
