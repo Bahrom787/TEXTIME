@@ -1,10 +1,11 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { heroImage as configuredHeroImage } from '../../config/contacts'
 import BlurText from '../ui/BlurText'
 import Marquee from '../ui/Marquee'
 import usePauseOffscreen from '../ui/usePauseOffscreen'
 import GraphicsBoundary from '../Visual/GraphicsBoundary'
+import { supportsWebGL } from '../../lib/graphics/capabilities'
 
 // three.js and the shader only download on devices that can run them, after the first paint.
 const HeroShader = lazy(() => import('../Visual/HeroShader'))
@@ -20,6 +21,9 @@ const Desc = ({ locale, heroImage = configuredHeroImage, theme = 'dark', graphic
   // Phones get the CSS silk with a slow drift; 'off' keeps it still.
   const liveShader = graphics === 'full' && !heroImage
   const liquidGlass = liveShader
+  const [graphicsError, setGraphicsError] = useState('')
+  // With ?graphics= in the address, screen readers and test tools get a one-line status of the effects.
+  const debugGraphics = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('graphics')
 
   return (
     <div
@@ -32,7 +36,7 @@ const Desc = ({ locale, heroImage = configuredHeroImage, theme = 'dark', graphic
         <div className="hero__silk" />
         {liveShader && (
           <div className="hero-shader">
-            <GraphicsBoundary>
+            <GraphicsBoundary onError={error => setGraphicsError(String(error?.message || error))}>
               <Suspense fallback={null}>
                 <HeroShader theme={theme} tier={graphics} preserveDrawingBuffer={liquidGlass} />
               </Suspense>
@@ -47,6 +51,11 @@ const Desc = ({ locale, heroImage = configuredHeroImage, theme = 'dark', graphic
             <LiquidGlassLayer areaRef={heroRef} sourceSelector=".hero-shader canvas" theme={theme} />
           </Suspense>
         </GraphicsBoundary>
+      )}
+      {debugGraphics && (
+        <span className="visually-hidden" role="status">
+          {`Graphics: ${graphics}; WebGL: ${supportsWebGL() ? 'yes' : 'no'}; shader: ${graphicsError ? `failed (${graphicsError})` : liveShader ? 'on' : 'off'}`}
+        </span>
       )}
       <div className="hero__inner">
         <span className="eyebrow hero__badge glass-surface" data-liquid-glass><span className="hero__badge-dot" />{hero.eyebrow}</span>

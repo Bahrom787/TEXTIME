@@ -14,6 +14,7 @@ class GraphicsBoundary extends Component {
 
   componentDidCatch(error) {
     if (import.meta.env.DEV) console.warn('[graphics] effect disabled:', error)
+    this.props.onError?.(error)
   }
 
   render() {
