@@ -24,8 +24,22 @@ const matches = query => typeof window !== 'undefined' && typeof window.matchMed
 
 export const prefersReducedMotion = () => matches('(prefers-reduced-motion: reduce)')
 
+const TIERS = ['full', 'lite', 'off']
+
+// ?graphics=full|lite|off forces a tier, for checking each look on any device.
+const forcedTier = () => {
+  try {
+    const value = new URLSearchParams(window.location.search).get('graphics')
+    return TIERS.includes(value) ? value : null
+  } catch {
+    return null
+  }
+}
+
 export const getGraphicsTier = () => {
   if (typeof window === 'undefined') return 'off'
+  const forced = forcedTier()
+  if (forced) return forced
   const connection = navigator.connection
   if (prefersReducedMotion() || connection?.saveData || !supportsWebGL()) return 'off'
 

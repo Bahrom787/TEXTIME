@@ -4,6 +4,7 @@ import { heroImage as configuredHeroImage } from '../../config/contacts'
 import BlurText from '../ui/BlurText'
 import Marquee from '../ui/Marquee'
 import usePauseOffscreen from '../ui/usePauseOffscreen'
+import GraphicsBoundary from '../Visual/GraphicsBoundary'
 
 // three.js and the shader only download on devices that can run them, after the first paint.
 const HeroShader = lazy(() => import('../Visual/HeroShader'))
@@ -31,17 +32,21 @@ const Desc = ({ locale, heroImage = configuredHeroImage, theme = 'dark', graphic
         <div className="hero__silk" />
         {liveShader && (
           <div className="hero-shader">
-            <Suspense fallback={null}>
-              <HeroShader theme={theme} tier={graphics} preserveDrawingBuffer={liquidGlass} />
-            </Suspense>
+            <GraphicsBoundary>
+              <Suspense fallback={null}>
+                <HeroShader theme={theme} tier={graphics} preserveDrawingBuffer={liquidGlass} />
+              </Suspense>
+            </GraphicsBoundary>
           </div>
         )}
         <div className="hero__scrim" />
       </div>
       {liquidGlass && (
-        <Suspense fallback={null}>
-          <LiquidGlassLayer areaRef={heroRef} sourceSelector=".hero-shader canvas" theme={theme} />
-        </Suspense>
+        <GraphicsBoundary>
+          <Suspense fallback={null}>
+            <LiquidGlassLayer areaRef={heroRef} sourceSelector=".hero-shader canvas" theme={theme} />
+          </Suspense>
+        </GraphicsBoundary>
       )}
       <div className="hero__inner">
         <span className="eyebrow hero__badge glass-surface" data-liquid-glass><span className="hero__badge-dot" />{hero.eyebrow}</span>

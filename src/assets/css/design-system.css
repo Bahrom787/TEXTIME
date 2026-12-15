@@ -29,7 +29,7 @@
   --ds-silk-1: #ffb549;
   --ds-silk-2: #3a2550;
   --ds-silk-3: #05050b;
-  --ds-scrim: radial-gradient(120% 80% at 50% 42%, rgba(5, 5, 11, 0.18) 0%, rgba(5, 5, 11, 0.62) 70%, rgba(5, 5, 11, 0.9) 100%);
+  --ds-scrim: radial-gradient(70% 60% at 50% 45%, rgba(5, 5, 11, 0.55) 0%, rgba(5, 5, 11, 0.25) 60%, rgba(5, 5, 11, 0.7) 100%), linear-gradient(180deg, transparent 70%, #05050b 100%);
 }
 
 [data-theme="light"] {
@@ -40,7 +40,7 @@
   --ds-silk-1: #ffc978;
   --ds-silk-2: #f4e2b9;
   --ds-silk-3: #f7f4ef;
-  --ds-scrim: radial-gradient(120% 80% at 50% 42%, rgba(247, 244, 239, 0.25) 0%, rgba(247, 244, 239, 0.7) 70%, rgba(247, 244, 239, 0.94) 100%);
+  --ds-scrim: radial-gradient(70% 60% at 50% 45%, rgba(247, 244, 239, 0.6) 0%, rgba(247, 244, 239, 0.2) 60%, rgba(247, 244, 239, 0.6) 100%), linear-gradient(180deg, transparent 70%, #f5f3f0 100%);
 }
 
 /* ---------- Typography: sentence case labels ---------- */
@@ -166,10 +166,11 @@
 /* Static silk for devices without WebGL and for reduced motion */
 .hero__silk {
   background:
-    radial-gradient(60% 55% at 18% 30%, color-mix(in srgb, var(--ds-silk-1) 55%, transparent) 0%, transparent 70%),
-    radial-gradient(55% 60% at 85% 70%, color-mix(in srgb, var(--ds-silk-2) 85%, transparent) 0%, transparent 72%),
+    radial-gradient(55% 50% at 15% 25%, color-mix(in srgb, var(--ds-silk-1) 70%, transparent) 0%, transparent 70%),
+    radial-gradient(45% 45% at 88% 78%, color-mix(in srgb, var(--ds-silk-1) 45%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 65% at 80% 20%, var(--ds-silk-2) 0%, transparent 72%),
     linear-gradient(160deg, var(--ds-silk-3) 0%, var(--ds-silk-2) 55%, var(--ds-silk-3) 100%);
-  opacity: 0.55;
+  opacity: 0.85;
 }
 
 /* Phones and low-power devices: the silk drifts on the compositor instead of WebGL */
