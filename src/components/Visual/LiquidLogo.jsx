@@ -47,7 +47,7 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
   const Tag = as
   const hostRef = useRef(null)
   const textRef = useRef(null)
-  const canvasRef = useRef(null)
+  const markRef = useRef(null)
   const themeRef = useRef(theme)
   const [live, setLive] = useState(false)
   const [ready, setReady] = useState(false)
@@ -57,8 +57,14 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
     if (!enabled) return undefined
     const host = hostRef.current
     const textElement = textRef.current
-    const canvas = canvasRef.current
-    if (!host || !textElement || !canvas) return undefined
+    const mark = markRef.current
+    if (!host || !textElement || !mark) return undefined
+
+    // Created per effect run so its context can be released on cleanup (StrictMode remounts included).
+    const canvas = document.createElement('canvas')
+    canvas.className = 'liquid-logo__canvas'
+    canvas.setAttribute('aria-hidden', 'true')
+    mark.appendChild(canvas)
 
     let stop
     let cancelled = false
@@ -80,6 +86,13 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
         if (disposed) return
         const dpr = Math.min(window.devicePixelRatio || 1, 2)
         renderer.setMask(drawMask(textElement, dpr))
+        // Size the canvas in CSS pixels so it sits exactly over the text at any pixel ratio.
+        const textRect = textElement.getBoundingClientRect()
+        const markRect = mark.getBoundingClientRect()
+        canvas.style.left = `${textRect.left - markRect.left - BLEED}px`
+        canvas.style.top = `${textRect.top - markRect.top - BLEED}px`
+        canvas.style.width = `${textRect.width + BLEED * 2}px`
+        canvas.style.height = `${textRect.height + BLEED * 2}px`
         setReady(true)
       }
 
@@ -130,6 +143,14 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
       host.addEventListener('focusin', onFocus)
       host.addEventListener('focusout', onBlur)
       document.addEventListener('visibilitychange', update)
+      // A GPU reset: stop drawing and let the plain text show again.
+      const onContextLost = event => {
+        event.preventDefault()
+        disposed = true
+        cancelAnimationFrame(frame)
+        setLive(false)
+      }
+      canvas.addEventListener('webglcontextlost', onContextLost)
 
       const visibility = new IntersectionObserver(([entry]) => {
         onScreen = entry.isIntersecting
@@ -153,6 +174,7 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
         host.removeEventListener('focusin', onFocus)
         host.removeEventListener('focusout', onBlur)
         document.removeEventListener('visibilitychange', update)
+        canvas.removeEventListener('webglcontextlost', onContextLost)
         renderer.dispose()
         setLive(false)
         setReady(false)
@@ -174,6 +196,7 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
     return () => {
       cancelled = true
       stop?.()
+      canvas.remove()
     }
   }, [enabled, mode])
 
@@ -181,9 +204,8 @@ const LiquidLogo = ({ text = 'TEXTIME', mode = 'hover', enabled = false, theme =
 
   return (
     <Tag ref={hostRef} className={classes} {...rest}>
-      <span className="liquid-logo__mark">
+      <span ref={markRef} className="liquid-logo__mark">
         <span ref={textRef} className="liquid-logo__text">{text}</span>
-        {enabled && <canvas ref={canvasRef} className="liquid-logo__canvas" style={{ inset: -BLEED }} aria-hidden="true" />}
       </span>
     </Tag>
   )

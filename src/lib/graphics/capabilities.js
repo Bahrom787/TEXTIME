@@ -1,6 +1,6 @@
 // Decides how much visual effect a device gets, so heavy WebGL never runs where it would hurt.
 //   'full' - desktop-class device: live shader, liquid glass, liquid logo.
-//   'lite' - phones, tablets and low-memory devices: simpler shader at 1x pixel density, no glass refraction.
+//   'lite' - phones, tablets and low-memory devices: CSS silk with a slow compositor drift, no WebGL.
 //   'off'  - no WebGL, reduced motion or data saver: static CSS backgrounds only.
 
 let webglSupport

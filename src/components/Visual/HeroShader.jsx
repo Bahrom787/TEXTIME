@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react'
 
 // Live "silk" background for the hero, built on ShaderGradient (MIT, ruucm & stone-skipper).
@@ -25,6 +26,7 @@ const HeroShader = ({ theme = 'dark', tier = 'full', preserveDrawingBuffer = fal
       pointerEvents="none"
       lazyLoad
       threshold={0}
+      rootMargin="200px"
       preserveDrawingBuffer={preserveDrawingBuffer}
       powerPreference={lite ? 'low-power' : 'default'}
     >
@@ -60,4 +62,5 @@ const HeroShader = ({ theme = 'dark', tier = 'full', preserveDrawingBuffer = fal
   )
 }
 
-export default HeroShader
+// memo: ShaderGradient rebuilds its material whenever it re-renders, so only a theme change should reach it.
+export default memo(HeroShader)

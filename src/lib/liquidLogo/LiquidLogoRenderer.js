@@ -160,8 +160,18 @@ export default class LiquidLogoRenderer {
   constructor(canvas) {
     this.canvas = canvas
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true })
-    if (!gl) throw new Error('WebGL is not available')
+    if (!gl || gl.isContextLost()) throw new Error('WebGL is not available')
     this.gl = gl
+    try {
+      this.init(gl)
+    } catch (error) {
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      this.gl = null
+      throw error
+    }
+  }
+
+  init(gl) {
     const vs = compile(gl, gl.VERTEX_SHADER, VERTEX)
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
     const program = gl.createProgram()
