@@ -33,7 +33,7 @@ cp .env.example .env
 
 - `VITE_AI_API_URL` — endpoint для AI-помощника, например `/api/chat` или отдельный Vercel endpoint.
 - `VITE_BASE_PATH` — базовый путь для сборки и деплоя, например `/TEXTIME/` для GitHub Pages.
-- `AI_GATEWAY_API_KEY` — секретный ключ для AI Gateway, хранится только на серверной стороне.
+- `AI_GATEWAY_API_KEY` — секретный ключ AI Gateway, нужен только вне Vercel (локально или на другом хостинге). На Vercel чат входит в AI Gateway через OIDC-токен проекта, ключ там не задают.
 - `AI_MODEL` — выбранная модель AI Gateway.
 
 > GitHub Pages не поддерживает серверные функции. Для продакшн-версии с AI используйте отдельный Vercel deployment или внешний API endpoint.

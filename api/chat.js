@@ -57,8 +57,10 @@ export async function POST(request) {
   )
   if (!valid) return reply(request, 'Invalid messages', 400)
 
-  if (!process.env.AI_GATEWAY_API_KEY) {
-    console.error('[api/chat] AI_GATEWAY_API_KEY is not configured')
+  // On Vercel the AI SDK signs in to AI Gateway with the project's OIDC token,
+  // so no key is needed there. Elsewhere (local dev, another host) a key is required.
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) {
+    console.error('[api/chat] No AI Gateway credentials: set AI_GATEWAY_API_KEY or deploy on Vercel')
     return reply(request, 'AI unavailable', 503)
   }
 
