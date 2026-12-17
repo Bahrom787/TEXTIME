@@ -27,7 +27,7 @@ export const getTopicAnswer = (language, topic) => {
     moq,
     sample: faq[1]?.answer,
     techpack: faq[2]?.answer,
-    branding: `${locale.b2b.privateLabel.description} ${faq[3]?.answer || ''}`.trim(),
+    branding: locale.b2b.privateLabel.description || faq[3]?.answer,
     leadtime,
     materials,
     sizes: assistantCopy.sizesAnswer,
