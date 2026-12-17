@@ -7,10 +7,10 @@
  * - Запросы на другие сайты (почта заявок, ИИ-помощник) и любые POST
  *   не трогаем: они всегда идут в сеть.
  *
- * mxovfe5b заменяется при сборке, поэтому каждая публикация получает
+ * mxqwn9g9 заменяется при сборке, поэтому каждая публикация получает
  * свои кэши, а старые удаляются при активации.
  */
-const BUILD_ID = 'mxovfe5b'
+const BUILD_ID = 'mxqwn9g9'
 const PREFIX = 'textime-'
 const SHELL_CACHE = `${PREFIX}shell-${BUILD_ID}`
 const ASSET_CACHE = `${PREFIX}assets-${BUILD_ID}`
