@@ -33,7 +33,7 @@ cp .env.example .env
 
 - `VITE_AI_API_URL` — endpoint для AI-помощника, например `/api/chat` или отдельный Vercel endpoint.
 - `VITE_BASE_PATH` — базовый путь для сборки и деплоя, например `/TEXTIME/` для GitHub Pages.
-- `AI_GATEWAY_API_KEY` — секретный ключ для AI Gateway, хранится только на серверной стороне.
+- `AI_GATEWAY_API_KEY` — секретный ключ для AI Gateway, хранится только на серверной стороне. Перед тем как задать его в production, настройте бюджет AI Gateway и правило Vercel Firewall: [docs/AI_ENDPOINT.md](docs/AI_ENDPOINT.md).
 - `AI_MODEL` — выбранная модель AI Gateway.
 
 > GitHub Pages не поддерживает серверные функции. Для продакшн-версии с AI используйте отдельный Vercel deployment или внешний API endpoint.
@@ -48,7 +48,7 @@ cp .env.example .env
 
 ## Важные требования
 
-- Node.js 20+
+- Node.js 22.12+ (нужно Vitest 5 и jsdom 31 для тестов)
 - npm 10+
 - Для серверной части AI используйте Vercel/другой backend, так как статический хостинг не умеет выполнять серверные функции.
 
