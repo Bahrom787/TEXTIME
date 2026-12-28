@@ -5,7 +5,7 @@
 import { facts, factsText } from './_facts.js'
 
 const CURRENCY = /[$€£₽¥₸₺]|\b(?:usd|eur|rub|uzs|cny|rmb|dollars?|euros?|roubles?|rubles?|lira|so['‘’ʻʼ]?m|yuan)\b|доллар|евро(?!п)|рубл|(?:^|[^а-яё])(?:руб|сум(?:ов|а|ы)?|тенге|юан[ьяе]й?)(?![а-яё])|美元|人民币|欧元|元/iu
-const CERTIFICATE = /сертифик|certif|sertifi|认证|证书|oeko|\bgots\b|\bgrs\b|\biso\b|\bbsci\b|\bsedex\b|\bgost\b|гост(?![а-яё])/iu
+const CERTIFICATE = /сертифи[кц]|certif|sertifi|认证|证书|oeko|\bgots\b|\bgrs\b|\biso\b|\bbsci\b|\bsedex\b|\bgost\b|гост(?![а-яё])/iu
 const LINK = /(?:https?:\/\/|www\.)[^\s)]+|[\w.+-]+@[\w-]+\.[\w.-]+/giu
 const NUMBER = /\d+(?:[.,]\d+)?/g
 

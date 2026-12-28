@@ -6,7 +6,7 @@
 // Keywords in Chinese are matched anywhere in the text.
 export const topics = [
   { id: 'certificates', keywords: [
-    'сертифик', 'гост ', 'декларация соответ',
+    'сертифик', 'сертифиц', 'гост ', 'декларация соответ',
     'certif', 'oeko', 'gots ', 'grs ', 'iso ', 'bsci', 'sedex',
     'sertifi', 'sertifik',
     '认证', '证书',
