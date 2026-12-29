@@ -1,10 +1,16 @@
-// Picks a ready answer for a visitor's question by its words, without any AI service.
-// Keywords cover all site languages, so a question in Russian is understood on the
-// English page too. Answers come from the site's own texts (FAQ, materials, process).
+// Picks a ready answer for a visitor's question by its words, without any AI service: for the
+// exact topics and whenever the AI is not available. Keywords cover all site languages, so a question
+// in Russian is understood on the English page too. Answers come from the site's own texts (FAQ, materials, process).
 
 // Lower-case word beginnings. A trailing space means "whole word only".
 // Keywords in Chinese are matched anywhere in the text.
 export const topics = [
+  { id: 'certificates', keywords: [
+    'сертифик', 'сертифиц', 'гост ', 'декларация соответ',
+    'certif', 'oeko', 'gots ', 'grs ', 'iso ', 'bsci', 'sedex',
+    'sertifi', 'sertifik',
+    '认证', '证书',
+  ] },
   { id: 'moq', keywords: [
     'минимальн', 'минималк', 'мин заказ', 'мин партия', 'от скольки', 'сколько штук', 'наименьш', 'moq',
     'minimum', 'min order', 'smallest order', 'how many pieces',
@@ -105,6 +111,8 @@ export const topics = [
   ] },
 ]
 
+// A question about certificates always gets the exact ready answer, whatever else it mentions.
+const firstTopic = 'certificates'
 const softTopics = new Set(['greeting', 'thanks'])
 
 export const normalizeQuestion = text => ` ${String(text)
@@ -124,6 +132,8 @@ const matches = (haystack, keyword) => (
 // Returns the id of the best topic, or null when nothing fits.
 export const matchTopic = text => {
   const haystack = normalizeQuestion(text)
+  const first = topics.find(topic => topic.id === firstTopic)
+  if (first.keywords.some(keyword => matches(haystack, keyword))) return first.id
   let best = null
   let bestScore = 0
   for (const topic of topics) {

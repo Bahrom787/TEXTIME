@@ -36,10 +36,11 @@ export const getTopicAnswer = (language, topic) => {
     process: `${assistantCopy.processIntro} ${locale.b2b.process.steps.join(' → ')}.`,
     price,
     catalog: assistantCopy.catalogAnswer,
+    certificates: assistantCopy.certificatesAnswer,
     greeting: assistantCopy.greeting,
     thanks: assistantCopy.thanks,
   }
   const text = answers[topic]
   if (!text) return { text: assistantCopy.noMatch, links: true }
-  return { text, links: topic === 'contacts' || topic === 'price' }
+  return { text, links: ['contacts', 'price', 'certificates'].includes(topic) }
 }

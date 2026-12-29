@@ -21,6 +21,10 @@ describe('matchTopic', () => {
     ['привет', 'greeting'],
     ['hello, how much is a t-shirt?', 'price'],
     ['Спасибо!', 'thanks'],
+    ['Есть сертификат на ткани?', 'certificates'],
+    ['Are your fabrics OEKO-TEX?', 'certificates'],
+    ['Sertifikat bormi?', 'certificates'],
+    ['有认证吗？', 'certificates'],
   ])('%s → %s', (question, topic) => {
     expect(matchTopic(question)).toBe(topic)
   })
