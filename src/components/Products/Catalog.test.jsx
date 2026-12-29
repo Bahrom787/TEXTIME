@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import App from '../../App'
 import { getSiteCopy } from '../../i18n/siteCopy'
 import { getCatalogCopy } from '../../data/catalogTranslations'
+import { getCatalogProducts } from '../../data/productGroups'
+import { getQuoteSelection } from './productQuote'
 
 vi.mock('../../data/productSpecs', () => ({
   getProductSpecs: id => (id === 29 ? { article: 'TX-2900', composition: '100% хлопок', density: '180 г/м²', colorNames: ['Белый', 'Чёрный'] } : {}),
@@ -14,6 +16,17 @@ const openFullCatalog = () => {
   fireEvent.click(screen.getByRole('button', { name: catalog.fullCatalog }))
   return screen.getByRole('dialog', { name: catalog.catalogTitle })
 }
+
+describe('what a request says about the model', () => {
+  it('is different for every model and color, though names repeat and articles are not set yet', () => {
+    const photos = getCatalogProducts().flatMap(product => (
+      Array.from({ length: Math.max(product.variants.length, 1) }, (_, index) => getQuoteSelection(product, index, 'ru').photo)
+    ))
+    expect(photos).toHaveLength(73)
+    expect(photos.every(Boolean)).toBe(true)
+    expect(new Set(photos).size).toBe(photos.length)
+  })
+})
 
 describe('catalog', () => {
   beforeEach(() => {

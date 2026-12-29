@@ -66,6 +66,26 @@ describe('QuoteForm', () => {
     await waitFor(() => expect(screen.getByText(copy.success)).toBeInTheDocument())
     expect(send).toHaveBeenCalledTimes(2)
   })
+  it('sends the photo of the model chosen in the catalog', async () => {
+    const send = vi.fn().mockResolvedValue({ success: 'true' })
+    render(<Harness send={send} initial={{ model: 'Трикотажное платье', photo: 'img/products/8.jpg' }} />)
+    fill(copy.quantity, '300')
+    fill(copy.contact, '@buyer_shop')
+    fireEvent.click(screen.getByRole('button', { name: translations.ru.b2b.quote.submit }))
+    await screen.findByText(copy.success)
+    expect(send.mock.calls[0][0]['Фото модели']).toMatch(/^http.*\/img\/products\/8\.jpg$/)
+  })
+
+  it('drops the photo as soon as the model name is changed by hand', async () => {
+    const send = vi.fn().mockResolvedValue({ success: 'true' })
+    render(<Harness send={send} initial={{ model: 'Трикотажное платье', photo: 'img/products/8.jpg', quantity: '300', contact: '@buyer_shop' }} />)
+    fill(copy.model, 'Поло')
+    fireEvent.click(screen.getByRole('button', { name: translations.ru.b2b.quote.submit }))
+    await screen.findByText(copy.success)
+    expect(send.mock.calls[0][0]).toMatchObject({ Модель: 'Поло' })
+    expect(send.mock.calls[0][0]).not.toHaveProperty('Фото модели')
+  })
+
   it('keeps the data and says there is no internet when sent offline', async () => {
     const send = vi.fn()
     const onLine = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false)

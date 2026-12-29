@@ -1,6 +1,8 @@
 export const REQUIRED_FIELDS = ['model', 'quantity', 'contact']
 
-export const OPTIONAL_FIELDS = ['article', 'sizes', 'color', 'material', 'branding', 'delivery', 'client', 'comment']
+// photo is the picture of the model chosen in the catalog. It has no input of its own: several models
+// share one name and have no article yet, so only the photo tells the manager which one was meant.
+export const OPTIONAL_FIELDS = ['photo', 'article', 'sizes', 'color', 'material', 'branding', 'delivery', 'client', 'comment']
 
 export const emptyQuote = () => Object.fromEntries([...REQUIRED_FIELDS, ...OPTIONAL_FIELDS].map(key => [key, '']))
 
@@ -31,6 +33,7 @@ export const validateQuote = quote => {
 // Labels are kept in Russian so the manager always gets the same email layout.
 const managerLabels = {
   model: 'Модель',
+  photo: 'Фото модели',
   article: 'Артикул',
   color: 'Цвет',
   quantity: 'Количество',
@@ -43,11 +46,16 @@ const managerLabels = {
   comment: 'Комментарий',
 }
 
+// The email needs a full address; without the page there is nothing to resolve against.
+const absoluteUrl = (path, page) => {
+  try { return new URL(path, page).href } catch { return path }
+}
+
 export const buildQuotePayload = (quote, { subject, language, page } = {}) => {
   const payload = {}
   Object.entries(managerLabels).forEach(([key, label]) => {
     const value = String(quote[key] ?? '').trim()
-    if (value) payload[label] = value
+    if (value) payload[label] = key === 'photo' ? absoluteUrl(value, page) : value
   })
   if (language) payload['Язык сайта'] = language
   if (page) payload['Страница'] = page

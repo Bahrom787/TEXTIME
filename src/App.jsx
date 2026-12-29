@@ -149,8 +149,8 @@ const App = () => {
     }
   }, [quote])
 
-  const requestQuote = ({ model = '', article = '', color = '' } = {}) => {
-    setQuote(prev => ({ ...prev, model, article, color }))
+  const requestQuote = ({ model = '', article = '', color = '', photo = '' } = {}) => {
+    setQuote(prev => ({ ...prev, model, article, color, photo }))
 
     requestAnimationFrame(() => {
       const quoteSection = document.getElementById('quote')
