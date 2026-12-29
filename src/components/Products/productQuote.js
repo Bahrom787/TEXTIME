@@ -9,5 +9,6 @@ export const getColorName = (product, index, language) => {
 export const getQuoteSelection = (product, variantIndex, language) => ({
   model: translateProductName(product, language),
   article: product.article || '',
+  photo: (product.variants?.length > 1 && product.variants[variantIndex]?.image) || product.image || '',
   color: getColorName(product, variantIndex, language),
 })

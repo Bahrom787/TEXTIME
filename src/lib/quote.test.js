@@ -27,6 +27,14 @@ describe('buildQuotePayload', () => {
     const payload = buildQuotePayload({ model: 'Поло', article: 'TX-12', color: 'Белый', quantity: '500', contact: '@buyer_shop', comment: '' })
     expect(payload).toMatchObject({ Модель: 'Поло', Артикул: 'TX-12', Цвет: 'Белый', Количество: '500', Контакт: '@buyer_shop' })
     expect(payload).not.toHaveProperty('Комментарий')
+    expect(payload).not.toHaveProperty('Фото модели')
+  })
+
+  it('gives the photo of the chosen model as a full address, also under a base path', () => {
+    const photo = page => buildQuotePayload({ photo: 'img/products/8.jpg' }, { page })['Фото модели']
+    expect(photo('https://textime.test/?x=1#quote')).toBe('https://textime.test/img/products/8.jpg')
+    expect(photo('https://host.test/TEXTIME/#quote')).toBe('https://host.test/TEXTIME/img/products/8.jpg')
+    expect(photo('')).toBe('img/products/8.jpg')
   })
 })
 

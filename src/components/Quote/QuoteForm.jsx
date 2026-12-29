@@ -14,7 +14,8 @@ const QuoteForm = ({ locale, language = 'ru', quote, onQuoteChange, endpoint = q
 
   const update = key => event => {
     const value = event.target.value
-    onQuoteChange({ ...quote, [key]: value })
+    // Another model typed by hand no longer matches the photo chosen in the catalog.
+    onQuoteChange({ ...quote, [key]: value, ...(key === 'model' && { photo: '' }) })
     if (errors[key]) setErrors(current => Object.fromEntries(Object.entries(current).filter(([name]) => name !== key)))
     if (status === 'error' || status === 'success') setStatus('idle')
   }
